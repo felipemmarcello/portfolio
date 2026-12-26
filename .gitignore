@@ -1,0 +1,26 @@
+# Rust / Cargo
+/target/
+crates/*/target/
+crates/portfolio-worker/build/
+
+# Node / Astro
+node_modules/
+web/node_modules/
+web/dist/
+web/.astro/
+
+# Cloudflare / Wrangler & Secrets (NEVER commit secrets or local PII)
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

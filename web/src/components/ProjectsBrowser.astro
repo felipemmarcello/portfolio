@@ -1,0 +1,170 @@
+---
+import LanguageIcon from './LanguageIcon.astro';
+import ProjectCard from './ProjectCard.astro';
+import { FALLBACK_PROJECTS } from '../data/fallback-projects';
+import { PUBLIC_PROFILE } from '../data/profile';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+const initialData = FALLBACK_PROJECTS;
+---
+
+<section
+  class="section-block projects-browser"
+  data-projects-browser
+  data-locale={dict.locale}
+  data-date-locale={dict.dateLocale}
+  data-filter-all={dict.projects.filterAll}
+  data-status-live={dict.projects.statusLive}
+  data-status-fallback={dict.projects.statusFallback}
+  data-featured-badge={dict.projects.featuredBadge}
+  data-open-repo={dict.projects.openRepo}
+  data-open-demo={dict.projects.openDemo}
+  data-updated-label={dict.projects.updatedLabel}
+  data-empty-filter={dict.projects.emptyFilter}
+>
+  <div class="container">
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label={dict.projects.filterLabel} data-filter-bar>
+        <button
+          type="button"
+          class="filter-btn mono"
+          data-lang-filter="ALL"
+          aria-pressed="true"
+        >
+          <span>{dict.projects.filterAll}</span>
+          <span class="filter-count">{initialData.projects.length}</span>
+        </button>
+        {
+          initialData.available_languages.map((lang) => (
+            <button
+              type="button"
+              class="filter-btn mono"
+              data-lang-filter={lang.name}
+              aria-pressed="false"
+            >
+              <LanguageIcon language={lang.icon_key} size={14} />
+              <span>{lang.name}</span>
+              <span class="filter-count">{lang.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="toolbar-status">
+        <span class="status-tag" data-sync-status>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-sync-text>{dict.projects.statusSyncing}</span>
+        </span>
+      </div>
+    </div>
+
+    <p class="visually-hidden" aria-live="polite" data-filter-announcement></p>
+
+    <div class="projects-grid" data-projects-grid>
+      {
+        initialData.projects.map((project, idx) => (
+          <ProjectCard
+            project={project}
+            dict={dict}
+            indexNumber={String(idx + 1).padStart(2, '0')}
+          />
+        ))
+      }
+    </div>
+
+    <div class="projects-footer-link">
+      <a
+        href={PUBLIC_PROFILE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+      >
+        <span>{dict.projects.githubProfileCta}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initProjectsBrowser } from '../lib/projects-client';
+  initProjectsBrowser();
+</script>
+
+<style>
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1.75rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  :global(.filter-btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    font-size: var(--text-mono-xs);
+    border: 1px solid var(--rule);
+    background-color: var(--bg-paper);
+    color: var(--ink-secondary);
+    transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+  }
+
+  :global(.filter-btn:hover) {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+    background-color: var(--bg-surface);
+  }
+
+  :global(.filter-btn[aria-pressed='true']) {
+    border-color: var(--ink-primary);
+    background-color: var(--ink-primary);
+    color: var(--ink-on-dark);
+  }
+
+  :global(.filter-btn[aria-pressed='true'] svg) {
+    color: var(--ink-on-dark) !important;
+  }
+
+  :global(.filter-count) {
+    padding-inline-start: 0.2rem;
+    opacity: 0.72;
+  }
+
+  .toolbar-status {
+    flex-shrink: 0;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .projects-footer-link {
+    margin-block-start: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

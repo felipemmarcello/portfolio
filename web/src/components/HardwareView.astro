@@ -1,0 +1,188 @@
+---
+import HardwareSpec from './HardwareSpec.astro';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="container">
+    <div class="hw-intro-top">
+      <span class="section-kicker">{dict.hardware.kicker}</span>
+      <span class="status-tag status-tag--ok">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{dict.hardware.serviceAreaBadge}</span>
+      </span>
+    </div>
+    <h1>{dict.hardware.title}</h1>
+    <p class="page-intro-lead">{dict.hardware.lead}</p>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <HardwareSpec dict={dict} compact={false} />
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.hardware.processKicker}</span>
+      <h2 class="section-title">{dict.hardware.processTitle}</h2>
+    </div>
+
+    <ol class="process-grid">
+      {
+        dict.hardware.processSteps.map((item) => (
+          <li class="process-step">
+            <span class="step-num mono">{item.step}</span>
+            <h3 class="step-title">{item.title}</h3>
+            <p class="step-detail">{item.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section-block" data-contact-scope>
+  <div class="container">
+    <div class="hw-cta-box">
+      <div class="hw-cta-copy">
+        <h2>{dict.hardware.ctaTitle}</h2>
+        <p>{dict.hardware.ctaLead}</p>
+      </div>
+      <div class="hw-cta-buttons">
+        <button
+          type="button"
+          class="btn btn-accent"
+          data-contact-action="whatsapp"
+          data-prefill={dict.hardware.whatsappPrefill}
+          data-msg-loading={dict.contact.loadingFeedback}
+          data-msg-unavailable={dict.contact.unavailableFeedback}
+        >
+          <span>{dict.hardware.whatsappButton}</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-contact-action="email"
+          data-subject={dict.hardware.emailSubject}
+          data-msg-loading={dict.contact.loadingFeedback}
+          data-msg-unavailable={dict.contact.unavailableFeedback}
+        >
+          <span>{dict.hardware.emailButton}</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          data-contact-action="copy-email"
+          data-msg-copied={dict.contact.copiedFeedback}
+          data-msg-loading={dict.contact.loadingFeedback}
+          data-msg-unavailable={dict.contact.unavailableFeedback}
+        >
+          <span>{dict.hardware.copyEmailButton}</span>
+        </button>
+      </div>
+      <p class="hw-contact-status mono" aria-live="polite" data-contact-status></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hw-intro-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .process-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .process-step {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+  }
+
+  .step-num {
+    font-size: var(--text-mono-xs);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .step-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .step-detail {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .hw-cta-box {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .hw-cta-copy {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .hw-cta-copy h2 {
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .hw-cta-copy p {
+    color: var(--ink-secondary);
+    max-inline-size: 58ch;
+  }
+
+  .hw-cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hw-contact-status {
+    min-block-size: 1.25rem;
+    font-size: var(--text-mono-xs);
+    color: var(--status-ok);
+  }
+
+  @media (min-width: 44rem) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 66rem) {
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

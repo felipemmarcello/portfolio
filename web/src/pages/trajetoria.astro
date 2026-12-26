@@ -1,0 +1,9 @@
+---
+import ExperienceView from '../components/ExperienceView.astro';
+import { pt } from '../i18n/pt';
+import DatasheetLayout from '../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout dict={pt} route="experience">
+  <ExperienceView dict={pt} />
+</DatasheetLayout>

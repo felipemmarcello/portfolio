@@ -1,0 +1,9 @@
+---
+import HomeView from '../../components/HomeView.astro';
+import { en } from '../../i18n/en';
+import DatasheetLayout from '../../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout dict={en} route="home">
+  <HomeView dict={en} />
+</DatasheetLayout>

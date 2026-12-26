@@ -1,0 +1,410 @@
+---
+import { PUBLIC_PROFILE } from '../data/profile';
+import { getAlternatePath, getRoutePath } from '../i18n/routes';
+import type { RouteKey, SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+  route: RouteKey;
+  isNotFound?: boolean;
+}
+
+const { dict, route, isNotFound = false } = Astro.props;
+const routeOrder: RouteKey[] = ['home', 'projects', 'hardware', 'experience'];
+const homePath = getRoutePath(dict.locale, 'home');
+const altPath = isNotFound
+  ? dict.locale === 'pt-br'
+    ? '/en'
+    : '/'
+  : getAlternatePath(dict.locale, route);
+---
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a href={homePath} class="brand" data-astro-prefetch>
+      <span class="brand-mark" aria-hidden="true">FM</span>
+      <span class="brand-text">
+        <span class="brand-name">{PUBLIC_PROFILE.name}</span>
+        <span class="brand-code mono">{PUBLIC_PROFILE.docCode}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={dict.nav.primaryLabel}>
+      <ul class="nav-list">
+        {
+          routeOrder.map((key) => {
+            const href = getRoutePath(dict.locale, key);
+            const item = dict.nav.items[key];
+            const isCurrent = !isNotFound && route === key;
+            return (
+              <li>
+                <a
+                  href={href}
+                  class="nav-link"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  data-astro-prefetch
+                >
+                  <span class="nav-index mono" aria-hidden="true">
+                    {item.index}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        href={altPath}
+        class="lang-switch mono"
+        aria-label={dict.nav.switchLangLabel}
+        hreflang={dict.locale === 'pt-br' ? 'en' : 'pt-BR'}
+        data-astro-prefetch
+      >
+        <span class={dict.locale === 'pt-br' ? 'lang-active' : 'lang-inactive'}>PT</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class={dict.locale === 'en' ? 'lang-active' : 'lang-inactive'}>EN</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="mobile-menu-btn mono"
+        aria-controls="mobile-nav-dialog"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8" />
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.8" />
+          <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+        <span>{dict.nav.openMenu}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog
+  id="mobile-nav-dialog"
+  class="mobile-dialog"
+  closedby="any"
+  aria-label={dict.nav.primaryLabel}
+>
+  <div class="mobile-dialog-panel">
+    <div class="mobile-dialog-head">
+      <span class="mono">{PUBLIC_PROFILE.docCode}</span>
+      <button type="button" id="mobile-menu-close" class="mobile-close-btn mono">
+        {dict.nav.closeMenu} ×
+      </button>
+    </div>
+
+    <nav aria-label={dict.nav.primaryLabel}>
+      <ul class="mobile-nav-list">
+        {
+          routeOrder.map((key) => {
+            const href = getRoutePath(dict.locale, key);
+            const item = dict.nav.items[key];
+            const isCurrent = !isNotFound && route === key;
+            return (
+              <li>
+                <a
+                  href={href}
+                  class="mobile-nav-link"
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  <span class="mono nav-index" aria-hidden="true">
+                    {item.index}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="mobile-dialog-foot">
+      <a href={altPath} class="btn btn-secondary" hreflang={dict.locale === 'pt-br' ? 'en' : 'pt-BR'}>
+        {dict.nav.switchLangLabel}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  if (dialog && openBtn && closeBtn) {
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Mandatory fallback for browsers without native `<dialog closedby="any">` support (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) {
+          dialog.close();
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background-color: var(--bg-paper);
+    border-block-end: 1px solid var(--rule-strong);
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 4.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border: 1.5px solid var(--ink-primary);
+    background-color: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .brand:hover .brand-mark {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .brand-text {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-code {
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.75rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-secondary);
+    border-block-end: 2px solid transparent;
+    transition: color 130ms ease, border-color 130ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--ink-primary);
+    border-block-end-color: var(--rule-strong);
+  }
+
+  .nav-link[aria-current='page'] {
+    color: var(--ink-primary);
+    font-weight: 600;
+    border-block-end-color: var(--accent);
+  }
+
+  .nav-index {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .nav-link[aria-current='page'] .nav-index {
+    color: var(--accent);
+  }
+
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    font-size: var(--text-mono-xs);
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-paper);
+  }
+
+  .lang-switch:hover {
+    border-color: var(--accent);
+    background-color: var(--bg-surface);
+  }
+
+  .lang-active {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .lang-inactive,
+  .lang-sep {
+    color: var(--ink-muted);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    font-size: var(--text-mono-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--ink-primary);
+    background-color: var(--bg-surface);
+  }
+
+  .mobile-dialog {
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    inline-size: min(92dvw, 24rem);
+    max-block-size: calc(100dvh - 2rem);
+    margin: auto;
+  }
+
+  .mobile-dialog::backdrop {
+    background-color: rgba(24, 24, 22, 0.55);
+  }
+
+  .mobile-dialog-panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .mobile-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--rule-strong);
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  .mobile-close-btn {
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    font-size: var(--text-mono-xs);
+    text-transform: uppercase;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3rem;
+    padding: 0.65rem 0.5rem;
+    text-decoration: none;
+    border-block-end: 1px solid var(--rule);
+    font-weight: 500;
+  }
+
+  .mobile-nav-link[aria-current='page'] {
+    color: var(--accent);
+    font-weight: 600;
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 0.75rem;
+  }
+
+  .mobile-dialog-foot {
+    padding-block-start: 0.25rem;
+  }
+
+  .mobile-dialog-foot .btn {
+    inline-size: 100%;
+  }
+
+  @media (min-width: 52rem) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+</style>

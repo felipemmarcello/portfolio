@@ -1,0 +1,10 @@
+# Local-only secrets for `wrangler dev`.
+# Copy this file to `.dev.vars` (ignored by git) and fill in your values.
+# For production on Cloudflare Workers Free Plan, set secrets with:
+#   npx wrangler secret put CONTACT_EMAIL
+#   npx wrangler secret put CONTACT_WHATSAPP
+#   npx wrangler secret put GITHUB_TOKEN   # Optional (free read-only PAT for 5,000 req/h)
+
+CONTACT_EMAIL=
+CONTACT_WHATSAPP=
+# GITHUB_TOKEN=

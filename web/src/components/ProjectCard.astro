@@ -1,0 +1,107 @@
+---
+import LanguageIcon from './LanguageIcon.astro';
+import type { ProjectItem, SiteDictionary } from '../i18n/types';
+
+interface Props {
+  project: ProjectItem;
+  dict: SiteDictionary;
+  indexNumber: string;
+}
+
+const { project, dict, indexNumber } = Astro.props;
+const summaryText = dict.locale === 'pt-br' ? project.summary.pt : project.summary.en;
+
+function formatDate(iso: string, dateLocale: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+  return new Intl.DateTimeFormat(dateLocale, {
+    year: 'numeric',
+    month: 'short',
+  }).format(d);
+}
+
+const formattedDate = formatDate(project.updated_at, dict.dateLocale);
+---
+
+<article class="project-card" data-project-card data-languages={project.languages.map((l) => l.name).join(',')}>
+  <div class="project-top">
+    <div class="project-id-row">
+      <span class="project-index mono" aria-hidden="true">PRJ-{indexNumber}</span>
+      {project.is_featured && <span class="featured-tag mono">{dict.projects.featuredBadge}</span>}
+    </div>
+    <div class="project-meta mono">
+      <span>{dict.projects.updatedLabel}: {formattedDate}</span>
+      {
+        project.stars > 0 && (
+          <span>
+            · ★ {project.stars}
+          </span>
+        )
+      }
+    </div>
+  </div>
+
+  <h3 class="project-name mono">
+    <a
+      href={project.html_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.name} — ${dict.projects.openRepo}`}
+    >
+      {project.name}
+    </a>
+  </h3>
+
+  <p class="project-summary">{summaryText}</p>
+
+  {
+    project.languages.length > 0 && (
+      <div class="project-langs">
+        <div class="lang-bar" aria-hidden="true">
+          {project.languages.map((lang) => (
+            <span
+              class="lang-bar-segment"
+              style={`width: ${Math.max(lang.percentage, 1.5)}%; background-color: ${lang.color};`}
+            />
+          ))}
+        </div>
+        <ul class="lang-chip-list">
+          {project.languages.map((lang) => (
+            <li class="lang-chip">
+              <LanguageIcon language={lang.icon_key} size={14} />
+              <span>{lang.name}</span>
+              <span class="lang-chip-pct">{lang.percentage.toFixed(1)}%</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="project-actions">
+    <a
+      href={project.html_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-action"
+      aria-label={`${dict.projects.openRepo}: ${project.name}`}
+    >
+      <span>{dict.projects.openRepo}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    {
+      project.homepage && (
+        <a
+          href={project.homepage}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-action"
+          aria-label={`${dict.projects.openDemo}: ${project.name}`}
+        >
+          <span>{dict.projects.openDemo}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+  </div>
+</article>

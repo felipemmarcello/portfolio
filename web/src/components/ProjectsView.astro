@@ -1,0 +1,20 @@
+---
+import ProjectsBrowser from './ProjectsBrowser.astro';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="container">
+    <span class="section-kicker">{dict.projects.kicker}</span>
+    <h1>{dict.projects.title}</h1>
+    <p class="page-intro-lead">{dict.projects.lead}</p>
+  </div>
+</section>
+
+<ProjectsBrowser dict={dict} />

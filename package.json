@@ -1,0 +1,21 @@
+{
+  "name": "felipemoraes-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Felipe Moraes — Astro static frontend + Rust WASM API on Cloudflare Workers (Free Plan)",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "build:worker": "worker-build --release crates/portfolio-worker",
+    "check:web": "npm --prefix web run check",
+    "test:rust": "cargo test -p portfolio-core",
+    "lint:rust": "cargo clippy --workspace --all-targets -- -D warnings",
+    "build": "npm run build:web && npm run build:worker",
+    "dev": "npm run build:web && wrangler dev",
+    "deploy": "npm run build:web && wrangler deploy",
+    "audit:secrets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-secrets.ps1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

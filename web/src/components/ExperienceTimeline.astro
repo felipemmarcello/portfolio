@@ -1,0 +1,144 @@
+---
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<div class="timeline-list">
+  {
+    dict.experience.companies.map((company) => (
+      <article class="company-block">
+        <div class="company-meta">
+          <h3 class="company-name">{company.company}</h3>
+          <p class="company-span mono">{company.totalSpan}</p>
+          <p class="company-loc mono">{company.location}</p>
+        </div>
+
+        <div class="roles-stack">
+          {company.roles.map((role) => (
+            <div class="role-card">
+              <div class="role-head">
+                <h4 class="role-title">{role.title}</h4>
+                <div class="role-tags mono">
+                  <span>{role.period}</span>
+                  <span>·</span>
+                  <span>{role.employmentType}</span>
+                </div>
+              </div>
+              <p class="role-summary">{role.summary}</p>
+              <ul class="focus-list">
+                {role.focusAreas.map((area) => (
+                  <li class="focus-pill mono">{area}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .timeline-list {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .company-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--rule-strong);
+  }
+
+  .company-meta {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .company-name {
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  .company-span {
+    font-size: var(--text-mono-xs);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .company-loc {
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  .roles-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .role-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+  }
+
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+
+  .role-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .role-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  .role-summary {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    max-inline-size: 62ch;
+  }
+
+  .focus-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .focus-pill {
+    padding: 0.2rem 0.55rem;
+    font-size: var(--text-mono-xs);
+    border: 1px solid var(--rule);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+
+  @media (min-width: 54rem) {
+    .company-block {
+      grid-template-columns: minmax(14rem, 19rem) 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

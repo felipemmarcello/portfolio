@@ -1,0 +1,9 @@
+---
+import ProjectsView from '../components/ProjectsView.astro';
+import { pt } from '../i18n/pt';
+import DatasheetLayout from '../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout dict={pt} route="projects">
+  <ProjectsView dict={pt} />
+</DatasheetLayout>

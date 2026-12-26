@@ -1,0 +1,46 @@
+---
+import { en } from '../i18n/en';
+import { pt } from '../i18n/pt';
+import DatasheetLayout from '../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout
+  dict={pt}
+  route="home"
+  title={`404 — ${pt.notFound.title}`}
+  description={pt.notFound.lead}
+  isNotFound={true}
+>
+  <section class="page-intro not-found">
+    <div class="container">
+      <span class="section-kicker">{pt.notFound.code} / {en.notFound.code}</span>
+      <h1>{pt.notFound.title}</h1>
+      <p class="page-intro-lead">{pt.notFound.lead}</p>
+      <p class="not-found-en" lang="en">{en.notFound.lead}</p>
+
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">{pt.notFound.backPt}</a>
+        <a href="/en" class="btn btn-secondary">{pt.notFound.backEn}</a>
+      </div>
+    </div>
+  </section>
+</DatasheetLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .not-found-en {
+    margin-block-start: 0.45rem;
+    color: var(--ink-muted);
+    max-inline-size: 62ch;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+  }
+</style>

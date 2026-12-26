@@ -1,0 +1,273 @@
+---
+import HardwareSpec from './HardwareSpec.astro';
+import ProjectCard from './ProjectCard.astro';
+import { FALLBACK_PROJECTS } from '../data/fallback-projects';
+import { PUBLIC_PROFILE } from '../data/profile';
+import { getRoutePath } from '../i18n/routes';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+const projectsPath = getRoutePath(dict.locale, 'projects');
+const hardwarePath = getRoutePath(dict.locale, 'hardware');
+const experiencePath = getRoutePath(dict.locale, 'experience');
+const featuredProjects = FALLBACK_PROJECTS.projects.slice(0, 2);
+const currentCompany = dict.experience.companies[0];
+const currentRole = currentCompany.roles[0];
+---
+
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="section-kicker">{dict.home.kicker}</span>
+      <h1 class="hero-title">{dict.home.headline}</h1>
+      <p class="hero-lead">{dict.home.lead}</p>
+
+      <div class="hero-ctas">
+        <a href={projectsPath} class="btn btn-primary" data-astro-prefetch>
+          <span>{dict.home.ctaProjects}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href={hardwarePath} class="btn btn-accent" data-astro-prefetch>
+          <span>{dict.home.ctaHardware}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hero-profiles mono">
+        <a
+          href={PUBLIC_PROFILE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-action"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <span class="profile-sep" aria-hidden="true">/</span>
+        <a
+          href={PUBLIC_PROFILE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-action"
+        >
+          <span>GitHub (@{PUBLIC_PROFILE.githubUsername})</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="spec-panel" aria-label={dict.home.specTitle}>
+      <div class="spec-panel-head">
+        <span>{dict.home.specTitle}</span>
+        <span>{dict.home.specCode}</span>
+      </div>
+      <dl class="spec-rows">
+        {
+          dict.home.specs.map((row) => (
+            <div class="spec-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.home.featuredKicker}</span>
+      <h2 class="section-title">{dict.home.featuredTitle}</h2>
+      <p class="section-lead">{dict.home.featuredLead}</p>
+    </div>
+
+    <div class="featured-grid">
+      {
+        featuredProjects.map((project, idx) => (
+          <ProjectCard
+            project={project}
+            dict={dict}
+            indexNumber={String(idx + 1).padStart(2, '0')}
+          />
+        ))
+      }
+    </div>
+
+    <div class="section-cta-row">
+      <a href={projectsPath} class="inline-action" data-astro-prefetch>
+        <span>{dict.home.viewAllProjects}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.home.hardwareKicker}</span>
+      <h2 class="section-title">{dict.home.hardwareTitle}</h2>
+      <p class="section-lead">{dict.home.hardwareLead}</p>
+    </div>
+
+    <HardwareSpec dict={dict} compact={true} />
+
+    <div class="section-cta-row">
+      <a href={hardwarePath} class="inline-action" data-astro-prefetch>
+        <span>{dict.home.viewHardwarePage}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.home.careerKicker}</span>
+      <h2 class="section-title">{dict.home.careerTitle}</h2>
+      <p class="section-lead">{dict.home.careerLead}</p>
+    </div>
+
+    <div class="career-preview">
+      <div class="career-preview-cell">
+        <span class="mono preview-label">{currentRole.period}</span>
+        <h3>{currentRole.title}</h3>
+        <p class="preview-sub">{currentCompany.company} · {currentCompany.location}</p>
+        <p class="preview-desc">{currentRole.summary}</p>
+      </div>
+      <div class="career-preview-cell">
+        <span class="mono preview-label">{dict.experience.education[0].period}</span>
+        <h3>{dict.experience.education[0].degree}</h3>
+        <p class="preview-sub">{dict.experience.education[0].institution}</p>
+        <p class="preview-desc">{dict.experience.education[0].notes}</p>
+      </div>
+    </div>
+
+    <div class="section-cta-row">
+      <a href={experiencePath} class="inline-action" data-astro-prefetch>
+        <span>{dict.home.viewExperiencePage}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .hero-title {
+    font-size: var(--text-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    max-inline-size: 18ch;
+  }
+
+  .hero-lead {
+    font-size: var(--text-lead);
+    color: var(--ink-secondary);
+    max-inline-size: 58ch;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-block-start: 0.35rem;
+  }
+
+  .hero-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block-start: 0.25rem;
+    font-size: var(--text-mono);
+  }
+
+  .profile-sep {
+    color: var(--ink-muted);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .career-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-block-start: 1px solid var(--rule-strong);
+    border-inline-start: 1px solid var(--rule-strong);
+  }
+
+  .career-preview-cell {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.4rem;
+    border-inline-end: 1px solid var(--rule-strong);
+    border-block-end: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .preview-label {
+    font-size: var(--text-mono-xs);
+    color: var(--accent);
+  }
+
+  .career-preview-cell h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  .preview-sub {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .preview-desc {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .section-cta-row {
+    margin-block-start: 1.65rem;
+  }
+
+  @media (min-width: 48rem) {
+    .featured-grid,
+    .career-preview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.22fr) minmax(20rem, 0.88fr);
+      gap: 2.75rem;
+    }
+  }
+</style>

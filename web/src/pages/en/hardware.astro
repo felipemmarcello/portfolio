@@ -1,0 +1,9 @@
+---
+import HardwareView from '../../components/HardwareView.astro';
+import { en } from '../../i18n/en';
+import DatasheetLayout from '../../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout dict={en} route="hardware">
+  <HardwareView dict={en} />
+</DatasheetLayout>

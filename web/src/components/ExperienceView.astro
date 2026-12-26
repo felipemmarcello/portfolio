@@ -1,0 +1,128 @@
+---
+import ExperienceTimeline from './ExperienceTimeline.astro';
+import SkillsMatrix from './SkillsMatrix.astro';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="container">
+    <span class="section-kicker">{dict.experience.kicker}</span>
+    <h1>{dict.experience.title}</h1>
+    <p class="page-intro-lead">{dict.experience.lead}</p>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.experience.workKicker}</span>
+      <h2 class="section-title">{dict.experience.workTitle}</h2>
+    </div>
+    <ExperienceTimeline dict={dict} />
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.experience.educationKicker}</span>
+      <h2 class="section-title">{dict.experience.educationTitle}</h2>
+    </div>
+
+    <div class="edu-list">
+      {
+        dict.experience.education.map((edu) => (
+          <article class="edu-card">
+            <div class="edu-meta">
+              <span class="edu-period mono">{edu.period}</span>
+              <span class="edu-loc mono">{edu.location}</span>
+            </div>
+            <div class="edu-body">
+              <h3>{edu.degree}</h3>
+              <p class="edu-inst">{edu.institution}</p>
+              <p class="edu-notes">{edu.notes}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">{dict.experience.skillsKicker}</span>
+      <h2 class="section-title">{dict.experience.skillsTitle}</h2>
+      <p class="section-lead">{dict.experience.skillsLead}</p>
+    </div>
+    <SkillsMatrix dict={dict} />
+  </div>
+</section>
+
+<style>
+  .edu-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .edu-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .edu-meta {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+  }
+
+  .edu-period {
+    font-size: var(--text-mono-xs);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .edu-loc {
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  .edu-body {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .edu-body h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  .edu-inst {
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .edu-notes {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    max-inline-size: 62ch;
+  }
+
+  @media (min-width: 54rem) {
+    .edu-card {
+      grid-template-columns: minmax(14rem, 19rem) 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

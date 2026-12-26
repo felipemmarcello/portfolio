@@ -1,0 +1,133 @@
+---
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+  compact?: boolean;
+}
+
+const { dict, compact = false } = Astro.props;
+---
+
+<div class:list={['hw-grid', { 'hw-grid--compact': compact }]}>
+  {
+    dict.hardware.services.map((service) => (
+      <article class="hw-cell">
+        <div class="hw-head">
+          <span class="hw-code mono">{service.code}</span>
+          <span class="hw-target mono">{service.target}</span>
+        </div>
+
+        <h3 class="hw-title">{service.title}</h3>
+        <p class="hw-summary">{service.summary}</p>
+
+        {!compact && (
+          <div class="hw-checklist-wrap">
+            <h4 class="hw-subhead mono">{dict.hardware.checklistHeading}</h4>
+            <ul class="hw-checklist">
+              {service.checklist.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .hw-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-block-start: 1px solid var(--rule-strong);
+    border-inline-start: 1px solid var(--rule-strong);
+  }
+
+  .hw-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    border-inline-end: 1px solid var(--rule-strong);
+    border-block-end: 1px solid var(--rule-strong);
+    background-color: var(--bg-paper);
+  }
+
+  .hw-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.65rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .hw-code {
+    padding: 0.15rem 0.5rem;
+    font-size: var(--text-mono-xs);
+    font-weight: 600;
+    background-color: var(--ink-primary);
+    color: var(--ink-on-dark);
+    letter-spacing: 0.06em;
+  }
+
+  .hw-target {
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  .hw-title {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .hw-summary {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+
+  .hw-checklist-wrap {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px dashed var(--rule);
+  }
+
+  .hw-subhead {
+    font-size: var(--text-mono-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-block-end: 0.55rem;
+  }
+
+  .hw-checklist {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .hw-checklist li {
+    position: relative;
+    padding-inline-start: 1.15rem;
+    font-size: 0.9rem;
+    color: var(--ink-primary);
+  }
+
+  .hw-checklist li::before {
+    content: '—';
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  @media (min-width: 48rem) {
+    .hw-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import LanguageIcon from './LanguageIcon.astro';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<div class="skills-grid">
+  {
+    dict.experience.skillGroups.map((group) => (
+      <section class="skill-col">
+        <div class="skill-head">
+          <span class="skill-code mono">{group.code}</span>
+          <h3 class="skill-title">{group.title}</h3>
+        </div>
+        <ul class="skill-items">
+          {group.items.map((item) => (
+            <li class="skill-item">
+              {item.iconKey ? (
+                <LanguageIcon language={item.iconKey} size={15} />
+              ) : (
+                <span class="skill-bullet mono" aria-hidden="true">
+                  +
+                </span>
+              )}
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-block-start: 1px solid var(--rule-strong);
+    border-inline-start: 1px solid var(--rule-strong);
+  }
+
+  .skill-col {
+    padding: 1.35rem;
+    border-inline-end: 1px solid var(--rule-strong);
+    border-block-end: 1px solid var(--rule-strong);
+    background-color: var(--bg-paper);
+  }
+
+  .skill-head {
+    display: grid;
+    gap: 0.35rem;
+    padding-block-end: 0.85rem;
+    margin-block-end: 0.9rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .skill-code {
+    font-size: var(--text-mono-xs);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .skill-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .skill-items {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+
+  .skill-bullet {
+    inline-size: 15px;
+    text-align: center;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 44rem) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .skills-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

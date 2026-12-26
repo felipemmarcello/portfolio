@@ -1,0 +1,29 @@
+---
+import { resolveLanguageIcon } from '../lib/language-icons';
+
+interface Props {
+  language: string;
+  size?: number;
+}
+
+const { language, size = 15 } = Astro.props;
+const spec = resolveLanguageIcon(language);
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  style={`color: ${spec.color}; flex-shrink: 0;`}
+>
+  {spec.shapes.map((shape) => {
+    if (shape.tag === 'path') return <path {...shape.attrs} />;
+    if (shape.tag === 'rect') return <rect {...shape.attrs} />;
+    if (shape.tag === 'circle') return <circle {...shape.attrs} />;
+    if (shape.tag === 'polygon') return <polygon {...shape.attrs} />;
+    if (shape.tag === 'polyline') return <polyline {...shape.attrs} />;
+    return <line {...shape.attrs} />;
+  })}
+</svg>
