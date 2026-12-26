@@ -1,0 +1,94 @@
+---
+import { PUBLIC_PROFILE } from '../data/profile';
+import type { SiteDictionary } from '../i18n/types';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="container page-intro" data-contact-scope>
+  <h1>{dict.nav.items.contact.label}</h1>
+  <div class="contact-actions">
+    <button
+      type="button"
+      class="btn btn-accent"
+      data-contact-action="whatsapp"
+      data-prefill={dict.contact.whatsappGeneralPrefill}
+      data-msg-loading={dict.contact.loadingFeedback}
+      data-msg-unavailable={dict.contact.unavailableFeedback}
+    >
+      <span>{dict.contact.whatsappLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-ghost"
+      data-contact-action="email"
+      data-subject={dict.contact.emailGeneralSubject}
+      data-msg-loading={dict.contact.loadingFeedback}
+      data-msg-unavailable={dict.contact.unavailableFeedback}
+    >
+      <span>{dict.contact.emailLabel}</span>
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-ghost"
+      data-contact-action="copy-email"
+      data-msg-copied={dict.contact.copiedFeedback}
+      data-msg-loading={dict.contact.loadingFeedback}
+      data-msg-unavailable={dict.contact.unavailableFeedback}
+    >
+      <span>{dict.contact.copyEmailLabel}</span>
+    </button>
+  </div>
+  <p class="contact-status mono" aria-live="polite" data-contact-status></p>
+  <div class="profiles">
+    <a
+      href={PUBLIC_PROFILE.linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>LinkedIn</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <a
+      href={PUBLIC_PROFILE.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>GitHub</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .contact-actions,
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .profiles {
+    gap: 1.5rem;
+  }
+
+  .contact-status:not(:empty) {
+    margin-block-start: 1rem;
+    font-size: var(--text-mono-xs);
+  }
+
+  @media (max-width: 34rem) {
+    .contact-actions {
+      flex-direction: column;
+    }
+  }
+</style>

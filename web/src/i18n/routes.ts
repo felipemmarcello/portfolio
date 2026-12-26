@@ -6,12 +6,14 @@ const ROUTE_MAP: Record<Locale, Record<RouteKey, string>> = {
     projects: '/projetos',
     hardware: '/hardware',
     experience: '/trajetoria',
+    contact: '/contato',
   },
   en: {
     home: '/en',
     projects: '/en/projects',
     hardware: '/en/hardware',
     experience: '/en/experience',
+    contact: '/en/contact',
   },
 };
 

@@ -1,0 +1,106 @@
+---
+const vents = Array.from({ length: 13 }, (_, i) => i * 4);
+const keys = Array.from({ length: 15 }, (_, i) => i * 10);
+---
+<svg class="workstation" viewBox="0 0 420 346" fill="white" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4">
+      <rect width="4" height="4" fill="var(--bg-surface-strong)" stroke="none"/>
+      <path d="M1 1h.1M3 3h.1" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="scan" patternUnits="userSpaceOnUse" width="2" height="3">
+      <rect width="2" height="3" fill="var(--accent)" stroke="none"/>
+      <path d="M0 1H2" stroke="var(--accent-hover)" stroke-width=".8"/>
+    </pattern>
+    <path id="star" d="M0 -14Q1 -1 11 0Q1 1 0 14Q-1 1 -11 0Q-1 -1 0 -14Z" fill="currentColor" stroke="none"/>
+  </defs>
+
+  <path d="M21 270L144 211L403 251L266 324L31 287Z" fill="url(#dots)" opacity=".55" stroke="none"/>
+  <g fill="none">
+    <path d="M299 208C412 193 399 245 365 250S309 263 325 281"/>
+    <path d="M311 215C391 206 387 235 368 238S328 235 324 250"/>
+    <path d="M101 216C4 199 12 249 51 248T86 269"/>
+  </g>
+  <!-- Desktop chassis -->
+  <g transform="translate(90 178) skewY(9)">
+    <path d="M0 0L90 -58H271L181 0Z" fill="var(--accent-soft)"/>
+    <path d="M181 0L271 -58V-12L181 46Z" fill="url(#dots)"/>
+    <path d="M6 45v5h23v-5m116 0v5h24v-5" fill="currentColor"/>
+    <rect width="181" height="46" rx="3"/>
+    <path d="M4 42H177M4 4H177" stroke-width="1"/>
+    <rect x="14" y="14" width="16" height="16" rx="3" fill="var(--bg-surface-strong)"/>
+    <path d="M20 18v8M24 18v8M40 28h6"/>
+    <path d="M40 19h6" stroke-width="4" class="led"/>
+    <rect x="91" y="9" width="78" height="27" rx="1"/>
+    <path d="M99 20h62" stroke-width="4"/>
+    <path d="M130 20v4h7v-4M150 30h9"/>
+    <g transform="translate(200 0) skewY(-33)">
+      {vents.map(x => <path d={`M${x} 0v20`} />)}
+    </g>
+  </g>
+  <!-- CRT case -->
+  <path d="M133 165V190L243 208L309 177V158" fill="url(#dots)"/>
+  <g transform="translate(100 41) skewY(9)">
+    <path d="M5 1L73 -40Q78 -43 87 -42L224 -39Q231 -39 235 -31L165 9Z"/>
+    <path d="M165 8L235 -31L236 87Q236 94 229 98L161 141Z" fill="url(#dots)"/>
+    <path d="M22 -8L182 -8L183 127M184 -8L182 -8" fill="none" stroke-width="1.4"/>
+    <g transform="translate(188 0) skewY(-31)">
+      {vents.slice(0,10).map(x => <path d={`M${x} 0v26m0 46v19`} />)}
+    </g>
+    {vents.map(x => <path d={`M${93+x} -33l-23 14`} stroke-width="1.6"/>)}
+    <rect width="166" height="142" rx="9"/>
+    <rect x="10" y="10" width="146" height="103" rx="10" fill="url(#dots)"/>
+    <path d="M22 102Q16 62 21 28Q22 20 31 19Q83 15 137 19Q146 20 147 29Q151 61 147 95Q146 103 137 104Q83 108 30 104Q24 104 22 102Z" fill="url(#scan)"/>
+    <path d="M29 53L30 34Q31 27 38 27L60 26M66 26h4" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+    <g stroke="white" stroke-width="6" stroke-linecap="square" fill="none">
+      <path d="M62 48L78 61L62 74"/>
+      <path class="cursor" d="M88 74h20"/>
+    </g>
+    <rect x="13" y="121" width="16" height="12" rx="2"/>
+    <path d="M17 129l4 -5m0 5l4 -5M86 127h28"/>
+    <circle cx="144" cy="126" r="6" fill="var(--bg-surface-strong)"/>
+    <path d="M144 123v5M125 126h4"/>
+  </g>
+  <!-- Keyboard -->
+  <g transform="matrix(1 .158 -1 .52 100 239)">
+    <path d="M0 44l13 13h169V13L169 0Z" fill="url(#dots)"/>
+    <path d="M169 44l13 13"/>
+    <rect width="169" height="44" rx="3"/>
+    {[5,14,23,32].map((y,i) => keys.map(x =>
+      i === 3 && x > 30 && x < 100 ? null :
+      <rect x={x+10} y={y} width={i === 3 && x === 30 ? 67 : 7} height="6" rx=".7" stroke-width="1.4" fill={x === 140 && i === 2 ? 'currentColor' : 'var(--accent-soft)'}/>
+    ))}
+  </g>
+  <path d="M296 294L317 279Q329 273 344 285Q352 293 342 300L319 312Q306 318 292 307Q288 299 296 294Z" fill="url(#dots)"/>
+  <path d="M294 296L317 279Q329 273 344 285L319 304Q304 311 294 296Z"/>
+  <path d="M308 286Q324 283 333 293M323 288l10 -9" fill="none"/>
+  <!-- Coffee mug -->
+  <g transform="translate(29 171)">
+    <path d="M6 8C-25 -2 -11 37 9 33V26C-5 28 -12 7 6 15Z"/>
+    <path d="M2 1L5 37Q25 49 44 36L47 1Z"/>
+    <ellipse cx="24.5" cy="1" rx="22.5" ry="7"/>
+    <ellipse cx="24.5" cy="3" rx="18" ry="4" fill="currentColor"/>
+    <path d="M18 18l-5 5 5 5m13 -10l5 5 -5 5m-5 -12l-4 14" fill="none"/>
+    <path class="steam" d="M19 -13c10 -13 -11 -12 0 -25M30 -13c10 -10 -7 -11 0 -18" fill="none"/>
+  </g>
+  <use href="#star" x="61" y="75" class="spark"/>
+  <use href="#star" x="369" y="53" class="spark"/>
+  <use href="#star" transform="translate(390 77) scale(.55)"/>
+  <use href="#star" transform="translate(265 314) scale(.65)"/>
+  <path d="M74 38h9m-4.5 -4.5v9M376 148h10m-5 -5v10M23 108h6m-3 -3v6" stroke-width="1.6"/>
+</svg>
+<style>
+  .workstation { width: 100%; color: var(--primary); overflow: visible; }
+  .spark { color: var(--secondary); }
+  .led { stroke: var(--secondary); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor { animation: blink 1.3s steps(1) infinite; }
+    .led { animation: blink 2.3s steps(1) infinite; }
+    .steam { animation: rise 3s ease-in-out infinite; }
+    .spark { animation: shimmer 3s ease-in-out infinite alternate; }
+    .spark:first-of-type { animation-delay: -2s; }
+  }
+  @keyframes blink { 70% { opacity: .12; } }
+  @keyframes rise { 0%,100% { opacity: 0; } 50% { opacity: .85; } 100% { transform: translateY(-12px); } }
+  @keyframes shimmer { to { transform: translateY(-7px); opacity: .45; } }
+</style>

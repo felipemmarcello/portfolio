@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { dict, route, isNotFound = false } = Astro.props;
-const routeOrder: RouteKey[] = ['home', 'projects', 'hardware', 'experience'];
+const routeOrder: RouteKey[] = ['home', 'projects', 'hardware', 'experience', 'contact'];
 const homePath = getRoutePath(dict.locale, 'home');
 const altPath = isNotFound
   ? dict.locale === 'pt-br'
@@ -22,11 +22,8 @@ const altPath = isNotFound
 <header class="site-header">
   <div class="container header-bar">
     <a href={homePath} class="brand" data-astro-prefetch>
-      <span class="brand-mark" aria-hidden="true">FM</span>
-      <span class="brand-text">
-        <span class="brand-name">{PUBLIC_PROFILE.name}</span>
-        <span class="brand-code mono">{PUBLIC_PROFILE.docCode}</span>
-      </span>
+      <svg viewBox="0 0 58 36" width="54" fill="currentColor" aria-hidden="true"><path d="M1 34 9 2h22l-2 7H15l-1.5 6H25l-2 7H12L9 34ZM24 34 32 2h7l2 16L51 2h7l-8 32h-8l4-16-9 13-2-13-5 16Z"/></svg>
+      <span class="visually-hidden">{PUBLIC_PROFILE.name}</span>
     </a>
 
     <nav class="desktop-nav" aria-label={dict.nav.primaryLabel}>
@@ -44,9 +41,6 @@ const altPath = isNotFound
                   aria-current={isCurrent ? 'page' : undefined}
                   data-astro-prefetch
                 >
-                  <span class="nav-index mono" aria-hidden="true">
-                    {item.index}
-                  </span>
                   <span>{item.label}</span>
                 </a>
               </li>
@@ -95,7 +89,7 @@ const altPath = isNotFound
 >
   <div class="mobile-dialog-panel">
     <div class="mobile-dialog-head">
-      <span class="mono">{PUBLIC_PROFILE.docCode}</span>
+      <span class="mono">{PUBLIC_PROFILE.name}</span>
       <button type="button" id="mobile-menu-close" class="mobile-close-btn mono">
         {dict.nav.closeMenu} ×
       </button>
@@ -115,9 +109,6 @@ const altPath = isNotFound
                   class="mobile-nav-link"
                   aria-current={isCurrent ? 'page' : undefined}
                 >
-                  <span class="mono nav-index" aria-hidden="true">
-                    {item.index}
-                  </span>
                   <span>{item.label}</span>
                 </a>
               </li>
@@ -177,7 +168,8 @@ const altPath = isNotFound
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    background-color: var(--bg-paper);
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: blur(14px);
     border-block-end: 1px solid var(--rule-strong);
   }
 
@@ -186,52 +178,16 @@ const altPath = isNotFound
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-block-size: 4.25rem;
+    min-block-size: 5.25rem;
     padding-block: 0.5rem;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
+    color: var(--primary);
     text-decoration: none;
     flex-shrink: 0;
-  }
-
-  .brand-mark {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2.15rem;
-    block-size: 2.15rem;
-    border: 1.5px solid var(--ink-primary);
-    background-color: var(--bg-surface);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink-primary);
-  }
-
-  .brand:hover .brand-mark {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .brand-text {
-    display: grid;
-    line-height: 1.15;
-  }
-
-  .brand-name {
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .brand-code {
-    font-size: 0.6875rem;
-    color: var(--ink-muted);
-    letter-spacing: 0.06em;
   }
 
   .desktop-nav {
@@ -241,7 +197,7 @@ const altPath = isNotFound
   .nav-list {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 1rem;
     list-style: none;
     padding: 0;
   }
@@ -252,7 +208,7 @@ const altPath = isNotFound
     gap: 0.45rem;
     min-block-size: 2.75rem;
     padding: 0.45rem 0.75rem;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
     color: var(--ink-secondary);
@@ -260,61 +216,19 @@ const altPath = isNotFound
     transition: color 130ms ease, border-color 130ms ease;
   }
 
-  .nav-link:hover {
-    color: var(--ink-primary);
-    border-block-end-color: var(--rule-strong);
-  }
 
-  .nav-link[aria-current='page'] {
-    color: var(--ink-primary);
-    font-weight: 600;
-    border-block-end-color: var(--accent);
+  .nav-link:hover, .nav-link[aria-current='page'] { color: var(--accent); }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 0; inset-inline: .75rem; height: 2px;
+    background: var(--secondary); transform: scaleX(0); transition: transform .25s;
   }
-
-  .nav-index {
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-  }
-
-  .nav-link[aria-current='page'] .nav-index {
-    color: var(--accent);
-  }
-
-  .header-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-block-size: 2.75rem;
-    padding: 0.4rem 0.7rem;
-    font-size: var(--text-mono-xs);
-    text-decoration: none;
-    border: 1px solid var(--rule-strong);
-    background-color: var(--bg-paper);
-  }
-
-  .lang-switch:hover {
-    border-color: var(--accent);
-    background-color: var(--bg-surface);
-  }
-
-  .lang-active {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  .lang-inactive,
-  .lang-sep {
-    color: var(--ink-muted);
-  }
-
+  .nav-link:hover::after, .nav-link[aria-current='page']::after { transform: scaleX(1); }
+  .header-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .lang-switch { display: flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .84rem; text-decoration: none; }
+  .lang-active { color: var(--accent); font-weight: 600; }
+  .lang-inactive, .lang-sep { color: var(--ink-muted); }
+  .lang-switch:hover { text-decoration: underline; }
   .mobile-menu-btn {
     display: inline-flex;
     align-items: center;
@@ -328,6 +242,7 @@ const altPath = isNotFound
     background-color: var(--bg-surface);
   }
 
+  .mobile-menu-btn, .mobile-dialog, .mobile-close-btn { border-radius: var(--radius); }
   .mobile-dialog {
     padding: 0;
     border: 1px solid var(--rule-strong);
@@ -386,7 +301,7 @@ const altPath = isNotFound
   .mobile-nav-link[aria-current='page'] {
     color: var(--accent);
     font-weight: 600;
-    border-inline-start: 3px solid var(--accent);
+    border-inline-start: 3px solid var(--secondary);
     padding-inline-start: 0.75rem;
   }
 
@@ -398,7 +313,10 @@ const altPath = isNotFound
     inline-size: 100%;
   }
 
-  @media (min-width: 52rem) {
+  @media (min-width: 56rem) {
+    .header-bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .brand { justify-self: start; }
+    .header-actions { justify-self: end; }
     .desktop-nav {
       display: block;
     }

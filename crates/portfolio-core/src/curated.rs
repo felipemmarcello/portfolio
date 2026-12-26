@@ -18,34 +18,28 @@ pub struct CuratedProjectMeta {
 pub fn curated_meta(repo_name: &str) -> Option<CuratedProjectMeta> {
     match repo_name.to_ascii_lowercase().as_str() {
         "portfolio" => Some(CuratedProjectMeta {
-            pt: "Portfólio bilíngue com Astro, API de borda em Rust (WASM) no Cloudflare Workers e integração ao vivo com o GitHub.",
-            en: "Bilingual portfolio built with Astro, a Rust (WASM) edge API on Cloudflare Workers, and live GitHub integration.",
+            pt: "Portfólio bilíngue que reúne minha trajetória profissional e projetos atualizados pelo GitHub. Criado com Astro, TypeScript e Rust.",
+            en: "Bilingual portfolio featuring my professional background and projects synced with GitHub. Built with Astro, TypeScript and Rust.",
             is_featured: true,
             sort_rank: 0,
         }),
         "educamais" => Some(CuratedProjectMeta {
-            pt: "Plataforma educacional web (React + Firebase) alinhada à BNCC para o Ensino Fundamental II.",
-            en: "Educational web platform (React + Firebase) aligned with Brazil's BNCC for middle-school students.",
+            pt: "Plataforma de ensino com conteúdos alinhados à BNCC para alunos do Ensino Fundamental II. Criada com React e Firebase.",
+            en: "Learning platform for middle school students with content aligned with Brazil’s national curriculum. Built with React and Firebase.",
             is_featured: true,
             sort_rank: 1,
         }),
-        "projetoupx" => Some(CuratedProjectMeta {
-            pt: "Aplicação web React (UPx) para gestão de modos de irrigação padrão, manual e customizada.",
-            en: "Academic UPx React web app for standard, manual, and custom irrigation management.",
-            is_featured: false,
+        "sallstudio_arquitetura" => Some(CuratedProjectMeta {
+            pt: "Site do Sall Studio que apresenta os projetos de arquitetura do escritório e inclui um painel para gerenciar o portfólio. Criado com React, TypeScript e Rust.",
+            en: "Website showcasing Sall Studio’s architecture projects, with an admin panel to manage the portfolio. Built with React, TypeScript and Rust.",
+            is_featured: true,
             sort_rank: 2,
         }),
-        "projeto-sds" => Some(CuratedProjectMeta {
-            pt: "Dashboard full-stack de vendas (DSVendas) com backend Java/Spring Boot e frontend React + TypeScript.",
-            en: "Full-stack sales dashboard (DSVendas) with a Java/Spring Boot backend and React + TypeScript frontend.",
+        "projetoupx" => Some(CuratedProjectMeta {
+            pt: "Aplicação para controlar a irrigação manualmente ou escolher entre configurações padrão e personalizadas. Criada com React e JavaScript.",
+            en: "App for controlling irrigation manually or choosing between default and custom settings. Built with React and JavaScript.",
             is_featured: false,
             sort_rank: 3,
-        }),
-        "aluraprojetoportfolio" => Some(CuratedProjectMeta {
-            pt: "Portfólio estático inicial em HTML, CSS e JavaScript puro com alternância de tema.",
-            en: "Early static portfolio in vanilla HTML, CSS, and JavaScript with light/dark theme toggle.",
-            is_featured: false,
-            sort_rank: 4,
         }),
         _ => None,
     }
@@ -91,23 +85,18 @@ pub fn portfolio_fallback_item() -> ProjectItem {
 /// Verified static snapshot used when the GitHub API is unreachable or rate-limited.
 pub fn fallback_response(fetched_at: &str) -> ProjectsApiResponse {
     let educamais_langs = BTreeMap::from([("JavaScript".to_string(), 9980_u64)]);
+    let sall_langs = BTreeMap::from([
+        ("TypeScript".to_string(), 348737_u64),
+        ("Rust".to_string(), 100489_u64),
+        ("JavaScript".to_string(), 87115_u64),
+        ("CSS".to_string(), 72028_u64),
+        ("HTML".to_string(), 993_u64),
+    ]);
     let upx_langs = BTreeMap::from([
         ("JavaScript".to_string(), 7450_u64),
         ("CSS".to_string(), 1900_u64),
         ("HTML".to_string(), 650_u64),
     ]);
-    let sds_langs = BTreeMap::from([
-        ("Java".to_string(), 5190_u64),
-        ("TypeScript".to_string(), 4020_u64),
-        ("HTML".to_string(), 610_u64),
-        ("CSS".to_string(), 180_u64),
-    ]);
-    let alura_langs = BTreeMap::from([
-        ("HTML".to_string(), 5950_u64),
-        ("CSS".to_string(), 3920_u64),
-        ("JavaScript".to_string(), 130_u64),
-    ]);
-
     let make_item = |name: &str,
                      url: &str,
                      primary: &str,
@@ -146,28 +135,20 @@ pub fn fallback_response(fetched_at: &str) -> ProjectsApiResponse {
             "2024-11-18T00:56:40Z",
         ),
         make_item(
+            "sallstudio_arquitetura",
+            "https://github.com/felipemmarcello/sallstudio_arquitetura",
+            "TypeScript",
+            sall_langs,
+            0,
+            "2026-12-26T16:58:37Z",
+        ),
+        make_item(
             "projetoUPx",
             "https://github.com/felipemmarcello/projetoUPx",
             "JavaScript",
             upx_langs,
             0,
             "2022-06-18T22:28:01Z",
-        ),
-        make_item(
-            "projeto-sds",
-            "https://github.com/felipemmarcello/projeto-sds",
-            "Java",
-            sds_langs,
-            1,
-            "2021-09-11T19:56:19Z",
-        ),
-        make_item(
-            "aluraProjetoPortfolio",
-            "https://github.com/felipemmarcello/aluraProjetoPortfolio",
-            "HTML",
-            alura_langs,
-            0,
-            "2021-09-24T17:45:11Z",
         ),
     ];
 

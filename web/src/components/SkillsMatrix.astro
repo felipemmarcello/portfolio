@@ -14,7 +14,6 @@ const { dict } = Astro.props;
     dict.experience.skillGroups.map((group) => (
       <section class="skill-col">
         <div class="skill-head">
-          <span class="skill-code mono">{group.code}</span>
           <h3 class="skill-title">{group.title}</h3>
         </div>
         <ul class="skill-items">
@@ -40,14 +39,13 @@ const { dict } = Astro.props;
   .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
-    border-block-start: 1px solid var(--rule-strong);
-    border-inline-start: 1px solid var(--rule-strong);
+    gap: 1.25rem;
   }
 
   .skill-col {
     padding: 1.35rem;
-    border-inline-end: 1px solid var(--rule-strong);
-    border-block-end: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
     background-color: var(--bg-paper);
   }
 
@@ -59,11 +57,6 @@ const { dict } = Astro.props;
     border-block-end: 1px solid var(--rule);
   }
 
-  .skill-code {
-    font-size: var(--text-mono-xs);
-    color: var(--accent);
-    letter-spacing: 0.06em;
-  }
 
   .skill-title {
     font-size: 1.05rem;

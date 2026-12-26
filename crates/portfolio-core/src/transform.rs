@@ -352,11 +352,11 @@ mod tests {
         };
         let repos = vec![
             RawGitHubRepo {
-                name: "projeto-sds".to_string(),
-                html_url: "https://github.com/felipemmarcello/projeto-sds".to_string(),
+                name: "projetoUPx".to_string(),
+                html_url: "https://github.com/felipemmarcello/projetoUPx".to_string(),
                 homepage: Some("javascript:alert(1)".to_string()),
                 description: None,
-                language: Some("Java".to_string()),
+                language: Some("JavaScript".to_string()),
                 stargazers_count: 1,
                 updated_at: "2021-09-11T19:56:19Z".to_string(),
                 ..Default::default()
@@ -373,8 +373,8 @@ mod tests {
 
         let mut langs = HashMap::new();
         langs.insert(
-            "projeto-sds".to_string(),
-            BTreeMap::from([("Java".to_string(), 5200), ("TypeScript".to_string(), 4000)]),
+            "projetoUPx".to_string(),
+            BTreeMap::from([("JavaScript".to_string(), 5200), ("CSS".to_string(), 4000)]),
         );
 
         let result = merge_and_sort_projects(&user, &repos, &langs, "2026-12-26T15:00:00Z");
@@ -383,17 +383,20 @@ mod tests {
         assert!(result.projects[0].is_featured);
         assert_eq!(result.projects[1].name, "educamais");
         assert!(result.projects[1].is_featured);
-        assert_eq!(result.projects[2].name, "projeto-sds");
+        assert_eq!(result.projects[2].name, "projetoUPx");
         assert_eq!(result.projects[2].homepage, None); // blocked unsafe javascript: URL
         assert_eq!(result.projects[2].languages.len(), 2);
     }
 
     #[test]
-    fn fallback_response_contains_five_projects_and_languages() {
+    fn fallback_response_contains_four_projects_and_languages() {
         let fb = fallback_response("2026-12-26T15:00:00Z");
         assert_eq!(fb.source, "fallback");
-        assert_eq!(fb.projects.len(), 5);
+        assert_eq!(fb.projects.len(), 4);
+        assert_eq!(fb.projects[2].name, "sallstudio_arquitetura");
+        assert!(fb.projects[2].is_featured);
         assert_eq!(fb.projects[0].name, "portfolio");
-        assert!(!fb.available_languages.is_empty());
+        assert_eq!(fb.projects[3].name, "projetoUPx");
+        assert_eq!(fb.available_languages.len(), 6);
     }
 }

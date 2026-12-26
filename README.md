@@ -41,6 +41,11 @@ Bilingual (**PT-BR** / **EN**) engineering portfolio built with **Astro** (stati
    npm run dev
    ```
 
+For Astro hot reload, run `npm run dev:web` from the root or `npm run dev` in
+`web/`. Astro starts a local Wrangler process on the first request to `/api/`.
+The initial Rust build may take a few seconds. Restart Astro after editing Rust
+or `.dev.vars`. The same API is available in `npm --prefix web run preview`.
+
 ## Deploying to Cloudflare Workers (Free Plan — \$0)
 
 1. Authenticate Wrangler with your Cloudflare account:

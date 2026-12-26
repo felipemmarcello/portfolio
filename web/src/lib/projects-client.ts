@@ -1,4 +1,6 @@
+import { projectPresentation } from '../data/project-summaries';
 import { createLanguageIconElement } from './language-icons';
+import { newestFirst } from './project-order';
 import type { AvailableLanguage, ProjectItem, ProjectsApiResponse } from '../i18n/types';
 
 interface LabelsConfig {
@@ -7,7 +9,6 @@ interface LabelsConfig {
   filterAll: string;
   statusLive: string;
   statusFallback: string;
-  featuredBadge: string;
   openRepo: string;
   openDemo: string;
   updatedLabel: string;
@@ -35,39 +36,19 @@ function formatMonthYear(iso: string, dateLocale: string): string {
 
 function buildProjectCard(
   project: ProjectItem,
-  indexNumber: string,
   labels: LabelsConfig,
 ): HTMLElement {
   const article = document.createElement('article');
   article.className = 'project-card';
-  article.dataset.projectCard = '';
+  article.dataset.projectCard = project.name;
   article.dataset.languages = project.languages.map((l) => l.name).join(',');
-
-  // Top bar
-  const top = document.createElement('div');
-  top.className = 'project-top';
-
-  const idRow = document.createElement('div');
-  idRow.className = 'project-id-row';
-
-  const idxSpan = document.createElement('span');
-  idxSpan.className = 'project-index mono';
-  idxSpan.setAttribute('aria-hidden', 'true');
-  idxSpan.textContent = `PRJ-${indexNumber}`;
-  idRow.appendChild(idxSpan);
-
-  if (project.is_featured) {
-    const feat = document.createElement('span');
-    feat.className = 'featured-tag mono';
-    feat.textContent = labels.featuredBadge;
-    idRow.appendChild(feat);
-  }
 
   const meta = document.createElement('div');
   meta.className = 'project-meta mono';
   const updatedSpan = document.createElement('span');
-  updatedSpan.textContent = `${labels.updatedLabel}: ${formatMonthYear(project.updated_at, labels.dateLocale)}`;
-  meta.appendChild(updatedSpan);
+  updatedSpan.className = 'visually-hidden';
+  updatedSpan.textContent = labels.updatedLabel + ': ';
+  meta.append(updatedSpan, formatMonthYear(project.updated_at, labels.dateLocale));
 
   if (project.stars > 0) {
     const starSpan = document.createElement('span');
@@ -75,69 +56,68 @@ function buildProjectCard(
     meta.appendChild(starSpan);
   }
 
-  top.appendChild(idRow);
-  top.appendChild(meta);
-  article.appendChild(top);
+  const card = projectPresentation(project, labels.locale);
+  const content = document.createElement('div');
+  content.className = 'project-content';
+  const art = document.createElement('img');
+  art.className = 'project-art';
+  art.src = card.image;
+  art.alt = '';
+  art.width = art.height = 180;
+  content.appendChild(art);
+  const copy = document.createElement('div');
+  copy.className = 'project-copy';
+  content.appendChild(copy);
+  article.appendChild(content);
 
-  // Title
   const heading = document.createElement('h3');
-  heading.className = 'project-name mono';
+  heading.className = 'project-name';
   if (isSafeHttpsUrl(project.html_url)) {
     const link = document.createElement('a');
     link.href = project.html_url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `${project.name} — ${labels.openRepo}`);
-    link.textContent = project.name;
+    link.setAttribute('aria-label', `${card.title} — ${labels.openRepo}`);
+    link.textContent = card.title;
     heading.appendChild(link);
   } else {
-    heading.textContent = project.name;
+    heading.textContent = card.title;
   }
-  article.appendChild(heading);
+  copy.appendChild(heading);
 
   // Summary
   const summary = document.createElement('p');
   summary.className = 'project-summary';
-  summary.textContent = labels.locale === 'pt-br' ? project.summary.pt : project.summary.en;
-  article.appendChild(summary);
+  summary.textContent = card.summary;
+  copy.appendChild(summary);
 
-  // Language bar + chips with self-hosted SVG icons (DOM createElementNS, zero innerHTML)
+  // Language chips with self-hosted SVG icons (DOM createElementNS, zero innerHTML)
   if (project.languages.length > 0) {
     const langsWrap = document.createElement('div');
     langsWrap.className = 'project-langs';
-
-    const bar = document.createElement('div');
-    bar.className = 'lang-bar';
-    bar.setAttribute('aria-hidden', 'true');
-    for (const lang of project.languages) {
-      const seg = document.createElement('span');
-      seg.className = 'lang-bar-segment';
-      seg.style.width = `${Math.max(lang.percentage, 1.5)}%`;
-      seg.style.backgroundColor = lang.color;
-      bar.appendChild(seg);
-    }
-    langsWrap.appendChild(bar);
 
     const list = document.createElement('ul');
     list.className = 'lang-chip-list';
     for (const lang of project.languages) {
       const li = document.createElement('li');
       li.className = 'lang-chip';
-      li.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 14));
+      li.title = lang.name;
+      li.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 22));
 
       const nameSpan = document.createElement('span');
+      nameSpan.className = 'lang-name';
       nameSpan.textContent = lang.name;
       li.appendChild(nameSpan);
 
       const pctSpan = document.createElement('span');
       pctSpan.className = 'lang-chip-pct';
-      pctSpan.textContent = `${lang.percentage.toFixed(1)}%`;
+      pctSpan.textContent = `${lang.percentage.toLocaleString(labels.dateLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
       li.appendChild(pctSpan);
 
       list.appendChild(li);
     }
     langsWrap.appendChild(list);
-    article.appendChild(langsWrap);
+    copy.appendChild(langsWrap);
   }
 
   // Actions
@@ -148,11 +128,11 @@ function buildProjectCard(
     repoLink.href = project.html_url;
     repoLink.target = '_blank';
     repoLink.rel = 'noopener noreferrer';
-    repoLink.className = 'inline-action';
-    repoLink.setAttribute('aria-label', `${labels.openRepo}: ${project.name}`);
+    repoLink.className = 'inline-action project-github';
+    repoLink.setAttribute('aria-label', `${labels.openRepo}: ${card.title}`);
 
     const textSpan = document.createElement('span');
-    textSpan.textContent = labels.openRepo;
+    textSpan.textContent = 'GitHub';
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '↗';
@@ -166,7 +146,7 @@ function buildProjectCard(
     demoLink.target = '_blank';
     demoLink.rel = 'noopener noreferrer';
     demoLink.className = 'inline-action';
-    demoLink.setAttribute('aria-label', `${labels.openDemo}: ${project.name}`);
+    demoLink.setAttribute('aria-label', `${labels.openDemo}: ${card.title}`);
 
     const textSpan = document.createElement('span');
     textSpan.textContent = labels.openDemo;
@@ -177,6 +157,7 @@ function buildProjectCard(
     demoLink.appendChild(arrow);
     actions.appendChild(demoLink);
   }
+  actions.appendChild(meta);
   article.appendChild(actions);
 
   return article;
@@ -190,9 +171,8 @@ export function initProjectsBrowser(): void {
     locale: (root.dataset.locale as 'pt-br' | 'en') || 'pt-br',
     dateLocale: root.dataset.dateLocale || 'pt-BR',
     filterAll: root.dataset.filterAll || 'All',
-    statusLive: root.dataset.statusLive || 'GitHub live',
+    statusLive: root.dataset.statusLive || '',
     statusFallback: root.dataset.statusFallback || 'Fallback',
-    featuredBadge: root.dataset.featuredBadge || 'Featured',
     openRepo: root.dataset.openRepo || 'GitHub',
     openDemo: root.dataset.openDemo || 'Live',
     updatedLabel: root.dataset.updatedLabel || 'Updated',
@@ -292,7 +272,7 @@ export function initProjectsBrowser(): void {
   bindFilterButtons();
 
   // Refresh live repository & language metrics from the Rust Cloudflare Worker
-  fetch('/api/github/projects', {
+  fetch('/api/github/projects?v=2', {
     method: 'GET',
     credentials: 'same-origin',
     headers: { Accept: 'application/json' },
@@ -305,10 +285,9 @@ export function initProjectsBrowser(): void {
       if (!Array.isArray(data.projects) || data.projects.length === 0) return;
 
       const frag = document.createDocumentFragment();
-      data.projects.forEach((project, idx) => {
-        const padded = String(idx + 1).padStart(2, '0');
-        frag.appendChild(buildProjectCard(project, padded, labels));
-      });
+      for (const project of newestFirst(data.projects)) {
+        frag.appendChild(buildProjectCard(project, labels));
+      }
       grid.replaceChildren(frag);
 
       if (Array.isArray(data.available_languages)) {
@@ -318,8 +297,12 @@ export function initProjectsBrowser(): void {
 
       if (statusText && statusTag) {
         if (data.source === 'github_live') {
-          statusText.textContent = labels.statusLive;
-          statusTag.classList.add('status-tag--ok');
+          if (labels.statusLive) {
+            statusText.textContent = labels.statusLive;
+            statusTag.classList.add('status-tag--ok');
+          } else {
+            statusTag.closest('.toolbar-status')?.remove();
+          }
         } else {
           statusText.textContent = labels.statusFallback;
         }

@@ -9,12 +9,16 @@ interface Props {
 const { dict } = Astro.props;
 ---
 
-<section class="page-intro">
-  <div class="container">
-    <span class="section-kicker">{dict.projects.kicker}</span>
-    <h1>{dict.projects.title}</h1>
-    <p class="page-intro-lead">{dict.projects.lead}</p>
-  </div>
-</section>
+{dict.locale === 'en' ? (
+  <section class="page-intro">
+    <div class="container">
+      <span class="section-kicker">{dict.projects.kicker}</span>
+      <h1>{dict.projects.title}</h1>
+      <p class="page-intro-lead">{dict.projects.lead}</p>
+    </div>
+  </section>
+) : (
+  <h1 class="visually-hidden">{dict.projects.title}</h1>
+)}
 
 <ProjectsBrowser dict={dict} />

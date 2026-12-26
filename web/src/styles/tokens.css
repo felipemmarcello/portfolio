@@ -1,27 +1,25 @@
-/* Datasheet / Technical Manual Design System — Anti-Vibecoded Editorial Tokens */
 :root {
-  /* Paper & Ink Palette (WCAG AAA primary contrast ~15.8:1) */
-  --bg-paper: #f4f1ea;
-  --bg-surface: #eae5da;
-  --bg-surface-strong: #e1dacb;
-  --bg-ink-invert: #181816;
+  --bg-paper: #ffffff;
+  --bg-surface: #f7f8f9;
+  --bg-surface-strong: #e4e9ed;
+  --bg-ink-invert: #111523;
 
-  --ink-primary: #181816;
-  --ink-secondary: #4a4841;
-  --ink-muted: #636057;
-  --ink-on-dark: #f4f1ea;
+  --ink-primary: #111523;
+  --ink-secondary: #50596b;
+  --ink-muted: #60697b;
+  --ink-on-dark: #ffffff;
 
-  --rule: #cdc6b8;
-  --rule-strong: #181816;
+  --rule: #dce1e5;
+  --rule-strong: #dce1e5;
 
-  /* Single Functional Industrial Accent (PCB Copper Trace) */
-  --accent: #b8431b;
-  --accent-hover: #8f3212;
-  --accent-soft: #f2dfd7;
+  --primary: #535B61;
+  --secondary: #6A94CC;
+  --accent: var(--primary);
+  --accent-hover: #363e45;
+  --accent-soft: #eef3f9;
 
-  /* Static Technical Status (Solder-Mask Green — never pulsing) */
-  --status-ok: #1f5b39;
-  --status-ok-bg: #dfece3;
+  --status-ok: var(--primary);
+  --status-ok-bg: var(--accent-soft);
 
   /* Typography */
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -29,8 +27,8 @@
 
   /* Fluid Scale (max <= 2.5x min to guarantee WCAG 1.4.4 200% zoom) */
   --text-display: clamp(2rem, 1.35rem + 2.3vw, 3.35rem);
-  --text-h1-sub: clamp(1.75rem, 1.25rem + 1.8vw, 2.65rem);
-  --text-h2: clamp(1.375rem, 1.15rem + 0.9vw, 1.9rem);
+  --text-h1-sub: clamp(2.4rem, 1.25rem + 3vw, 4.5rem);
+  --text-h2: clamp(1.85rem, 1rem + 1.65vw, 2.55rem);
   --text-h3: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
   --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-body: 1rem;
@@ -40,11 +38,11 @@
 
   /* Spacing & Grid */
   --container-max: 72rem;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --gutter: clamp(1rem, 5vw, 5rem);
   --section-gap: clamp(3rem, 6vw, 5rem);
-  --radius: 2px;
+  --radius: 9px;
 
   /* Focus Ring */
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--secondary);
   --focus-offset: 3px;
 }

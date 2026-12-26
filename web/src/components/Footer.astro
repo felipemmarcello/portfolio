@@ -1,0 +1,18 @@
+---
+import { PUBLIC_PROFILE } from '../data/profile';
+---
+
+<footer class="site-footer">
+  <div class="container mono">© {PUBLIC_PROFILE.name} ({PUBLIC_PROFILE.city})</div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: auto;
+    border-block-start: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    padding-block: 1.25rem;
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+</style>

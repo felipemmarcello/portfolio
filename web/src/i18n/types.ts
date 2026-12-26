@@ -1,6 +1,6 @@
 export type Locale = 'pt-br' | 'en';
 
-export type RouteKey = 'home' | 'projects' | 'hardware' | 'experience';
+export type RouteKey = 'home' | 'projects' | 'hardware' | 'experience' | 'contact';
 
 export interface LanguageShare {
   name: string;
@@ -96,44 +96,33 @@ export interface SiteDictionary {
     items: Record<RouteKey, { index: string; label: string }>;
   };
   home: {
-    kicker: string;
     headline: string;
     lead: string;
     ctaProjects: string;
-    ctaHardware: string;
-    specTitle: string;
-    specCode: string;
-    specs: Array<{ label: string; value: string }>;
-    featuredKicker: string;
     featuredTitle: string;
-    featuredLead: string;
     viewAllProjects: string;
-    hardwareKicker: string;
     hardwareTitle: string;
     hardwareLead: string;
     viewHardwarePage: string;
-    careerKicker: string;
     careerTitle: string;
     careerLead: string;
     viewExperiencePage: string;
   };
   projects: {
-    kicker: string;
+    kicker?: string;
     title: string;
-    lead: string;
+    lead?: string;
     filterLabel: string;
     filterAll: string;
     statusSyncing: string;
-    statusLive: string;
+    statusLive?: string;
     statusFallback: string;
-    featuredBadge: string;
     openRepo: string;
     openDemo: string;
     updatedLabel: string;
     starsLabel: string;
     countAnnouncement: (shown: number, total: number, filter: string) => string;
     emptyFilter: string;
-    githubProfileCta: string;
   };
   hardware: {
     kicker: string;
@@ -176,9 +165,6 @@ export interface SiteDictionary {
     skillGroups: SkillGroup[];
   };
   contact: {
-    kicker: string;
-    title: string;
-    lead: string;
     whatsappLabel: string;
     emailLabel: string;
     copyEmailLabel: string;
@@ -187,8 +173,6 @@ export interface SiteDictionary {
     unavailableFeedback: string;
     whatsappGeneralPrefill: string;
     emailGeneralSubject: string;
-    colophon: string;
-    privacyNote: string;
   };
   notFound: {
     code: string;

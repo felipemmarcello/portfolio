@@ -1,0 +1,9 @@
+---
+import ContactView from '../../components/ContactView.astro';
+import { en } from '../../i18n/en';
+import DatasheetLayout from '../../layouts/DatasheetLayout.astro';
+---
+
+<DatasheetLayout dict={en} route="contact">
+  <ContactView dict={en} />
+</DatasheetLayout>
