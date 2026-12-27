@@ -109,7 +109,6 @@ export interface SiteDictionary {
     viewExperiencePage: string;
   };
   projects: {
-    kicker?: string;
     title: string;
     lead?: string;
     filterLabel: string;
@@ -125,14 +124,12 @@ export interface SiteDictionary {
     emptyFilter: string;
   };
   hardware: {
-    kicker: string;
     title: string;
     lead: string;
     serviceAreaBadge: string;
     services: HardwareServiceItem[];
     checklistHeading: string;
     targetLabel: string;
-    processKicker: string;
     processTitle: string;
     processSteps: Array<{ step: string; title: string; detail: string }>;
     ctaTitle: string;
@@ -144,13 +141,10 @@ export interface SiteDictionary {
     emailSubject: string;
   };
   experience: {
-    kicker: string;
     title: string;
     lead: string;
-    workKicker: string;
     workTitle: string;
     companies: ExperienceCompany[];
-    educationKicker: string;
     educationTitle: string;
     education: Array<{
       institution: string;
@@ -159,12 +153,20 @@ export interface SiteDictionary {
       location: string;
       notes: string;
     }>;
-    skillsKicker: string;
     skillsTitle: string;
     skillsLead: string;
     skillGroups: SkillGroup[];
   };
   contact: {
+    title: string;
+    lead: string;
+    start: string;
+    general: string;
+    projects: Record<'code' | 'hardware', {
+      title: string;
+      description: string;
+      prefill: string;
+    }>;
     whatsappLabel: string;
     emailLabel: string;
     copyEmailLabel: string;

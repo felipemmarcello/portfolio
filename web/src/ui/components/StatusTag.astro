@@ -1,0 +1,24 @@
+---
+import { UI_CLASSES } from '../contracts';
+import type { StatusVariant } from '../tokens';
+
+interface Props {
+  variant?: StatusVariant;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { variant = 'default', class: className, ...rest } = Astro.props;
+---
+
+<span
+  class:list={[
+    UI_CLASSES.statusTag,
+    variant === 'ok' && UI_CLASSES.statusTagOk,
+    className,
+  ]}
+  {...rest}
+>
+  <span class={UI_CLASSES.statusDot} aria-hidden="true"></span>
+  <slot />
+</span>

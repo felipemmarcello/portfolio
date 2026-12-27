@@ -1,0 +1,155 @@
+@layer tokens {
+  :root {
+    /* ========================================================================
+       1. COLORS — Surfaces, Inks, Borders, Brand, Status & Semantic Tones
+       ======================================================================== */
+    --bg-paper: #ffffff;
+    --bg-surface: #f7f8f9;
+    --bg-surface-strong: #e4e9ed;
+    --bg-ink-invert: #111523;
+    --bg-header: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+    --bg-backdrop: rgb(24 24 22 / 55%);
+
+    --ink-primary: #111523;
+    --ink-secondary: #50596b;
+    --ink-muted: #60697b;
+    --ink-on-dark: #ffffff;
+
+    --rule: #dce1e5;
+    --rule-strong: #dce1e5;
+
+    --primary: #535b61;
+    --secondary: #6a94cc;
+    --accent: var(--primary);
+    --accent-hover: #363e45;
+    --accent-soft: #eef3f9;
+
+    --status-ok: var(--primary);
+    --status-ok-bg: var(--accent-soft);
+
+    /* Contact project card semantic tones */
+    --tone-code: #2456bd;
+    --tint-code: #edf4ff;
+    --tone-hardware: #006e62;
+    --tint-hardware: #e5f8f3;
+
+    /* Project card artwork pastel tints (compact container mode) */
+    --tint-project-default: #e9eff5;
+    --tint-project-studio: #e4eff6;
+    --tint-project-portfolio: #e9e9f8;
+    --tint-project-education: #f9eddd;
+    --tint-project-irrigation: #e1f2ed;
+
+    /* ========================================================================
+       2. TYPOGRAPHY — Families, Fluid Scale (WCAG 1.4.4 max <= 2.5x min),
+          Weights, Line Heights, Tracking & Tabular Numbers
+       ======================================================================== */
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-num: var(--font-mono);
+
+    --text-hero: clamp(2.5rem, 6.65vw, 5.55rem);
+    --text-h1: clamp(2.4rem, 1.25rem + 3vw, 4.5rem);
+    --text-h2: clamp(1.85rem, 1rem + 1.65vw, 2.55rem);
+    --text-subtitle: clamp(1.23rem, 2.35vw, 2rem);
+    --text-h3-lg: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+    --text-h3: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --text-body: 1rem;
+    --text-body-sm: 0.9375rem;
+    --text-sm: 0.875rem;
+    --text-mono: 0.8125rem;
+    --text-mono-xs: 0.75rem;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    --leading-tight: 1.1;
+    --leading-heading: 1.18;
+    --leading-snug: 1.3;
+    --leading-body: 1.6;
+
+    --tracking-display: -0.045em;
+    --tracking-heading: -0.025em;
+    --tracking-tight: -0.015em;
+    --tracking-mono-tight: 0.05em;
+    --tracking-mono-wide: 0.08em;
+
+    /* ========================================================================
+       3. BORDERS & RADII
+       ======================================================================== */
+    --border-width: 1px;
+    --border-width-accent: 2px;
+    --border-width-active: 3px;
+    --border-default: var(--border-width) solid var(--rule);
+    --border-strong: var(--border-width) solid var(--rule-strong);
+    --border-dashed: var(--border-width) dashed var(--rule);
+
+    --radius-pill: 0.5rem;
+    --radius-control: 0.5625rem;
+    --radius-media: 0.75rem;
+    --radius-card: 1rem;
+    --radius: var(--radius-control);
+
+    /* ========================================================================
+       4. BUTTON SIZING SYSTEM (Single Source of Truth — WCAG >= 44px targets)
+       ======================================================================== */
+    --btn-height-sm: 2.75rem;
+    --btn-height-md: 2.75rem;
+    --btn-height-lg: 3.25rem;
+    --btn-icon-size: 2.75rem;
+
+    --btn-py-sm: 0.4rem;
+    --btn-px-sm: 0.85rem;
+    --btn-py-md: 0.6rem;
+    --btn-px-md: 1.25rem;
+    --btn-py-lg: 0.85rem;
+    --btn-px-lg: 1.5rem;
+
+    --btn-font-sm: var(--text-sm);
+    --btn-font-md: var(--text-body);
+    --btn-font-lg: var(--text-body);
+    --btn-font-weight: var(--weight-medium);
+
+    --btn-gap-sm: 0.45rem;
+    --btn-gap-md: 0.6rem;
+    --btn-gap-lg: 0.85rem;
+
+    --btn-radius: var(--radius-control);
+    --btn-border-width: var(--border-width);
+
+    /* ========================================================================
+       5. SPACING & LAYOUT GRID
+       ======================================================================== */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    --container-max: 72rem;
+    --gutter: clamp(1rem, 5vw, 5rem);
+    --section-gap: clamp(3rem, 6vw, 5rem);
+    --header-height: 5.25rem;
+    --meta-col-min: 14rem;
+    --meta-col-max: 19rem;
+
+    /* ========================================================================
+       6. MOTION & FOCUS
+       ======================================================================== */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0.18, 0.8, 0.3, 1);
+    --duration-fast: 140ms;
+    --duration-base: 250ms;
+    --duration-slow: 450ms;
+
+    --focus-ring: var(--border-width-accent) solid var(--secondary);
+    --focus-offset: 3px;
+  }
+}

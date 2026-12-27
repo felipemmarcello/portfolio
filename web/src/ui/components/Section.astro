@@ -1,0 +1,50 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  kicker?: string;
+  borderless?: boolean;
+  compact?: boolean;
+  class?: string;
+  containerClass?: string;
+  [key: string]: unknown;
+}
+
+const {
+  title,
+  lead,
+  kicker,
+  borderless = false,
+  compact = false,
+  class: className,
+  containerClass,
+  ...rest
+} = Astro.props;
+
+const hasAction = Astro.slots.has('action');
+const hasHeader = Boolean(title || lead || kicker || hasAction);
+---
+
+<section
+  class:list={[
+    'ui-section',
+    borderless && 'ui-section--borderless',
+    compact && 'ui-section--compact',
+    className,
+  ]}
+  {...rest}
+>
+  <Container class={containerClass}>
+    {hasHeader && (
+      <div class:list={['ui-section-header', hasAction && 'ui-section-header--row']}>
+        {kicker && <span class="ui-section-kicker">{kicker}</span>}
+        {title && <h2 class="ui-section-title">{title}</h2>}
+        {lead && <p class="ui-section-lead">{lead}</p>}
+        {hasAction && <slot name="action" />}
+      </div>
+    )}
+    <slot />
+  </Container>
+</section>

@@ -1,0 +1,35 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  kicker?: string;
+  hiddenTitle?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { title, lead, kicker, hiddenTitle = false, class: className, ...rest } = Astro.props;
+const hasTop = Astro.slots.has('top');
+---
+
+{
+  hiddenTitle ? (
+    <h1 class="visually-hidden">{title}</h1>
+  ) : (
+    <section class:list={['ui-page-intro', className]} {...rest}>
+      <Container>
+        {hasTop && (
+          <div class="ui-page-intro__top">
+            <slot name="top" />
+          </div>
+        )}
+        {kicker && <span class="ui-section-kicker">{kicker}</span>}
+        <h1 class="ui-page-intro__title">{title}</h1>
+        {lead && <p class="ui-page-intro__lead">{lead}</p>}
+        <slot />
+      </Container>
+    </section>
+  )
+}

@@ -1,0 +1,96 @@
+---
+import type { ButtonSize, ButtonVariant } from '../tokens';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  whatsappLabel: string;
+  whatsappPrefill: string;
+  whatsappVariant?: ButtonVariant;
+  emailLabel: string;
+  emailSubject: string;
+  emailVariant?: ButtonVariant;
+  copyEmailLabel: string;
+  copyEmailVariant?: ButtonVariant;
+  copiedFeedback: string;
+  loadingFeedback: string;
+  unavailableFeedback: string;
+  size?: ButtonSize;
+  showIcons?: boolean;
+  includeStatus?: boolean;
+  monoStatus?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  whatsappLabel,
+  whatsappPrefill,
+  whatsappVariant = 'accent',
+  emailLabel,
+  emailSubject,
+  emailVariant = 'secondary',
+  copyEmailLabel,
+  copyEmailVariant = 'ghost',
+  copiedFeedback,
+  loadingFeedback,
+  unavailableFeedback,
+  size = 'md',
+  showIcons = false,
+  includeStatus = true,
+  monoStatus = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const sharedFeedback = {
+  'data-msg-loading': loadingFeedback,
+  'data-msg-unavailable': unavailableFeedback,
+};
+---
+
+<div class:list={['ui-contact-actions', className]} {...rest}>
+  <Button
+    variant={whatsappVariant}
+    size={size}
+    arrow="up-right"
+    data-contact-action="whatsapp"
+    data-prefill={whatsappPrefill}
+    {...sharedFeedback}
+  >
+    <span>{whatsappLabel}</span>
+  </Button>
+
+  <Button
+    variant={emailVariant}
+    size={size}
+    data-contact-action="email"
+    data-subject={emailSubject}
+    {...sharedFeedback}
+  >
+    {showIcons && <Icon name="mail" />}
+    <span>{emailLabel}</span>
+  </Button>
+
+  <Button
+    variant={copyEmailVariant}
+    size={size}
+    data-contact-action="copy-email"
+    data-msg-copied={copiedFeedback}
+    {...sharedFeedback}
+  >
+    {showIcons && <Icon name="copy" />}
+    <span>{copyEmailLabel}</span>
+  </Button>
+</div>
+
+{
+  includeStatus && (
+    <p
+      class:list={['ui-contact-status', monoStatus && 'ui-contact-status--mono']}
+      role="status"
+      aria-live="polite"
+      data-contact-status
+    />
+  )
+}

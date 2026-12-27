@@ -1,0 +1,671 @@
+@layer components {
+  /* ==========================================================================
+     1. PAGE INTRO (Standard Subpage Header)
+     ========================================================================== */
+  .ui-page-intro {
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .ui-page-intro__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .ui-page-intro__title {
+    font-size: var(--text-h1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .ui-page-intro__top + .ui-page-intro__title,
+  .ui-section-kicker + .ui-page-intro__title {
+    margin-block-start: var(--space-3);
+  }
+
+  .ui-page-intro__lead {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-lead);
+    color: var(--ink-secondary);
+    max-inline-size: 64ch;
+  }
+
+  /* ==========================================================================
+     2. SECTIONS & SECTION HEADERS
+     ========================================================================== */
+  .ui-section {
+    padding-block: var(--section-gap);
+    border-block-start: var(--border-default);
+  }
+
+  .ui-section--borderless {
+    border-block-start: 0;
+  }
+
+  .ui-section--compact {
+    padding-block: clamp(2.6rem, 4.5vw, 4.25rem);
+  }
+
+  .ui-section-header {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .ui-section-header--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-8);
+  }
+
+  .ui-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-mono-wide);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .ui-section-kicker::before {
+    content: "";
+    inline-size: 1.5rem;
+    block-size: var(--border-width-accent);
+    background-color: var(--secondary);
+  }
+
+  .ui-section-title {
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .ui-section-lead {
+    font-size: var(--text-lead);
+    color: var(--ink-secondary);
+    max-inline-size: 62ch;
+  }
+
+  /* ==========================================================================
+     3. CARDS (Standardized Visual DNA — Dimensions Stay Layout-Driven)
+     ========================================================================== */
+  .ui-card {
+    min-inline-size: 0;
+    border: var(--border-default);
+    border-radius: var(--radius-card);
+    background-color: var(--bg-paper);
+  }
+
+  .ui-card--paper {
+    background-color: var(--bg-paper);
+  }
+
+  .ui-card--subtle {
+    background-color: var(--bg-surface);
+  }
+
+  .ui-card--strong {
+    border-color: var(--rule-strong);
+  }
+
+  .ui-card--pad-none {
+    padding: 0;
+  }
+
+  .ui-card--pad-compact {
+    padding: var(--space-5);
+  }
+
+  .ui-card--pad-default {
+    padding: var(--space-6);
+  }
+
+  .ui-card--pad-spacious {
+    padding: clamp(var(--space-5), 2.5vw, var(--space-8));
+  }
+
+  .ui-card--interactive {
+    text-decoration: none;
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .ui-card--interactive:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+  }
+
+  .ui-card--tone-code {
+    --card-tone: var(--tone-code);
+    --card-tint: var(--tint-code);
+  }
+
+  .ui-card--tone-hardware {
+    --card-tone: var(--tone-hardware);
+    --card-tint: var(--tint-hardware);
+  }
+
+  /* ==========================================================================
+     4. BUTTONS (Strictly Standardized Sizes: sm | md | lg | icon)
+     ========================================================================== */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-weight: var(--btn-font-weight);
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: var(--btn-radius);
+    border: var(--btn-border-width) solid var(--ink-primary);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+
+  .ui-btn:hover:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(-2px);
+  }
+
+  /* Sizes */
+  .ui-btn--sm {
+    min-block-size: var(--btn-height-sm);
+    padding: var(--btn-py-sm) var(--btn-px-sm);
+    font-size: var(--btn-font-sm);
+    gap: var(--btn-gap-sm);
+  }
+
+  .ui-btn--md {
+    min-block-size: var(--btn-height-md);
+    padding: var(--btn-py-md) var(--btn-px-md);
+    font-size: var(--btn-font-md);
+    gap: var(--btn-gap-md);
+  }
+
+  .ui-btn--lg {
+    min-block-size: var(--btn-height-lg);
+    padding: var(--btn-py-lg) var(--btn-px-lg);
+    font-size: var(--btn-font-lg);
+    gap: var(--btn-gap-lg);
+  }
+
+  .ui-btn--icon {
+    inline-size: var(--btn-icon-size);
+    block-size: var(--btn-icon-size);
+    min-block-size: var(--btn-icon-size);
+    padding: 0;
+    gap: 0;
+  }
+
+  /* Modifiers */
+  .ui-btn--mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono-tight);
+  }
+
+  .ui-btn--full {
+    inline-size: 100%;
+  }
+
+  /* Variants */
+  .ui-btn--primary {
+    background-color: var(--ink-primary);
+    color: var(--ink-on-dark);
+    border-color: var(--ink-primary);
+  }
+
+  .ui-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--ink-on-dark);
+  }
+
+  .ui-btn--accent {
+    background-color: var(--primary);
+    color: var(--ink-on-dark);
+    border-color: var(--primary);
+  }
+
+  .ui-btn--accent:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--ink-on-dark);
+  }
+
+  .ui-btn--secondary {
+    background-color: transparent;
+    color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .ui-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ui-btn--ghost {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border-color: var(--rule);
+  }
+
+  .ui-btn--ghost:hover:not(:disabled, [aria-disabled="true"]) {
+    border-color: var(--ink-primary);
+    background-color: var(--bg-surface-strong);
+  }
+
+  .ui-btn--surface {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .ui-btn--surface:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--bg-surface-strong);
+    border-color: var(--accent-hover);
+  }
+
+  .ui-btn--tone {
+    background-color: var(--card-tone, var(--primary));
+    color: var(--ink-on-dark);
+    border-color: transparent;
+  }
+
+  .ui-btn--tone:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--ink-primary);
+    border-color: transparent;
+    color: var(--ink-on-dark);
+  }
+
+  .ui-btn--icon-plain {
+    background-color: transparent;
+    color: var(--ink-primary);
+    border-color: transparent;
+  }
+
+  .ui-btn--icon-plain:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--secondary);
+    transform: translateY(-3px);
+  }
+
+  .ui-btn__arrow,
+  .ui-action-link__arrow {
+    display: inline-block;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  :is(.ui-btn, .ui-action-link):hover :is(.ui-btn__arrow, .ui-action-link__arrow) {
+    transform: translateX(3px);
+  }
+
+  /* ==========================================================================
+     5. ACTION LINKS
+     ========================================================================== */
+  .ui-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: var(--weight-medium);
+    color: var(--accent);
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .ui-action-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  .ui-action-link__arrow--accent {
+    color: var(--secondary);
+  }
+
+  .ui-action-link--github {
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    min-block-size: var(--btn-height-sm);
+    color: var(--ink-primary);
+  }
+
+  .ui-action-link--github::before {
+    content: "";
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: currentColor;
+    mask: url("/github.svg") center / contain no-repeat;
+    forced-color-adjust: none;
+  }
+
+  /* ==========================================================================
+     6. STATUS TAGS, TAGS/PILLS & LANGUAGE CHIPS
+     ========================================================================== */
+  .ui-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-xs);
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    color: var(--ink-secondary);
+  }
+
+  .ui-status-tag--ok {
+    border-color: var(--status-ok);
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok);
+  }
+
+  .ui-status-dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+
+  .ui-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-xs);
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+
+  .ui-lang-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+
+  .ui-lang-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-mono);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-snug);
+  }
+
+  .ui-lang-chip__pct {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+  }
+
+  /* ==========================================================================
+     7. FILTER CONTROLS (Projects Browser — SSR + Client Shared)
+     ========================================================================== */
+  .ui-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: var(--space-2);
+  }
+
+  .ui-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--btn-gap-sm);
+    min-block-size: var(--btn-height-sm);
+    padding: var(--btn-py-sm) var(--btn-px-sm);
+    font-size: var(--btn-font-sm);
+    font-weight: var(--weight-regular);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-secondary);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .ui-filter-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .ui-filter-btn[aria-pressed="true"] {
+    font-weight: var(--weight-bold);
+    color: var(--ink-primary);
+  }
+
+  .ui-filter-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  /* ==========================================================================
+     8. BULLET LISTS & META SPLIT
+     ========================================================================== */
+  .ui-bullet-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .ui-bullet-list--divided {
+    gap: 0;
+  }
+
+  .ui-bullet-list--divided li {
+    padding-block: 0.7rem;
+    border-block-end: var(--border-default);
+    font-weight: var(--weight-medium);
+  }
+
+  .ui-bullet-list--plus li::before {
+    content: "+";
+    margin-inline-end: var(--space-4);
+    color: var(--secondary);
+    font-family: var(--font-mono);
+  }
+
+  .ui-bullet-list--dash li {
+    position: relative;
+    padding-inline-start: 1.15rem;
+    font-size: var(--text-body-sm);
+    color: var(--ink-primary);
+  }
+
+  .ui-bullet-list--dash li::before {
+    content: "—";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--secondary);
+    font-family: var(--font-mono);
+  }
+
+  .ui-meta-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .ui-meta-split__aside {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .ui-meta-split__body {
+    display: grid;
+    gap: var(--space-5);
+    min-inline-size: 0;
+  }
+
+  @media (min-width: 54rem) {
+    .ui-meta-split {
+      grid-template-columns: minmax(var(--meta-col-min), var(--meta-col-max)) 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  /* ==========================================================================
+     9. CONTACT ACTIONS GROUP
+     ========================================================================== */
+  .ui-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .ui-contact-status {
+    min-block-size: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--status-ok);
+  }
+
+  .ui-contact-status--mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-xs);
+  }
+
+  /* ==========================================================================
+     10. PROJECT CARD (Shared by SSR ProjectCard.astro & projects-client.ts)
+     ========================================================================== */
+  .ui-project-card[hidden] {
+    display: none;
+  }
+
+  .ui-project-card {
+    container: project-card / inline-size;
+    min-inline-size: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: var(--space-4) var(--space-4) var(--space-2);
+    border-radius: var(--radius-card);
+    background-color: var(--bg-paper);
+  }
+
+  .ui-project-card__content {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+  }
+
+  .ui-project-card__art {
+    inline-size: min(29%, 9rem);
+    block-size: auto;
+    flex: none;
+    border-radius: var(--radius-media);
+  }
+
+  .ui-project-card__copy {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-project-card__name {
+    font-family: var(--font-sans);
+    font-size: var(--text-h3-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .ui-project-card__name a {
+    text-decoration: none;
+  }
+
+  .ui-project-card__name a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .ui-project-card__summary {
+    font-size: var(--text-body-sm);
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .ui-project-card__langs .ui-lang-chip-list {
+    margin-block: 0.3rem 0;
+    gap: 0.35rem 0.7rem;
+  }
+
+  .ui-project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem var(--space-3);
+    padding-block-start: var(--space-1);
+    border-block-start: var(--border-default);
+  }
+
+  .ui-project-card__meta {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-mono-xs);
+    color: var(--ink-muted);
+  }
+
+  @container project-card (inline-size <= 25rem) {
+    .ui-project-card__art[src$="/default.svg"] {
+      background: var(--tint-project-default);
+    }
+    .ui-project-card__art[src$="/studio.svg"] {
+      background: var(--tint-project-studio);
+    }
+    .ui-project-card__art[src$="/portfolio.svg"] {
+      background: var(--tint-project-portfolio);
+    }
+    .ui-project-card__art[src$="/education.svg"] {
+      background: var(--tint-project-education);
+    }
+    .ui-project-card__art[src$="/irrigation.svg"] {
+      background: var(--tint-project-irrigation);
+    }
+    .ui-project-card__content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+    }
+    .ui-project-card__art {
+      inline-size: 100%;
+      block-size: 7.5rem;
+      object-fit: contain;
+    }
+    .ui-action-link--github {
+      inline-size: 100%;
+      justify-content: center;
+    }
+    .ui-project-card__actions {
+      justify-content: center;
+    }
+  }
+
+  @container project-card (inline-size > 25rem) {
+    .ui-project-card__meta {
+      margin-inline-start: auto;
+    }
+  }
+}

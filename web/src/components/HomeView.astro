@@ -1,133 +1,268 @@
 ---
-import { projectPresentation } from '../data/project-summaries';
-import Workstation from './Workstation.astro';
+import { ActionLink, BulletList, Button, Card, Container, Icon, Section } from '@ui';
 import { FALLBACK_PROJECTS } from '../data/fallback-projects';
 import { PUBLIC_PROFILE as profile } from '../data/profile';
+import { projectPresentation } from '../data/project-summaries';
 import { getRoutePath } from '../i18n/routes';
 import type { SiteDictionary } from '../i18n/types';
+import Workstation from './Workstation.astro';
 
-interface Props { dict: SiteDictionary }
+interface Props {
+  dict: SiteDictionary;
+}
+
 const { dict } = Astro.props;
 const { home, locale } = dict;
 const projectsPath = getRoutePath(locale, 'projects');
-const featured = FALLBACK_PROJECTS.projects.filter(project => project.is_featured);
+const featured = FALLBACK_PROJECTS.projects.filter((project) => project.is_featured);
 const company = dict.experience.companies[0];
 const role = company.roles[0];
 const degree = dict.experience.education[0];
 ---
 
-<section class="container hero">
+<Container as="section" class="hero">
   <div class="intro">
     <div class="location mono">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-      </svg>
+      <Icon name="pin" />
       {profile.city} · {locale === 'pt-br' ? profile.countryPt : profile.countryEn}
     </div>
     <h1>{profile.name}<span>.</span></h1>
     <p class="role">{home.headline}</p>
     <p class="bio">{home.lead}</p>
     <div class="actions">
-      <a class="btn btn-accent" href={projectsPath} data-astro-prefetch>{home.ctaProjects} <span aria-hidden="true">→</span></a>
-      <a class="social" href={profile.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.2 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
-      </a>
-      <a class="social" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" width="23" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9v10h3V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5.5c0-2.7 3.5-2.9 3.5 0V19h3v-6c0-5-4.8-5-6.5-2.7V9Z"/></svg>
-      </a>
+      <Button href={projectsPath} variant="accent" size="lg" arrow="right" prefetch>
+        {home.ctaProjects}
+      </Button>
+      <Button
+        href={profile.githubUrl}
+        variant="icon-plain"
+        size="icon"
+        external
+        aria-label="GitHub"
+      >
+        <Icon name="github" />
+      </Button>
+      <Button
+        href={profile.linkedinUrl}
+        variant="icon-plain"
+        size="icon"
+        external
+        aria-label="LinkedIn"
+      >
+        <Icon name="linkedin" />
+      </Button>
     </div>
   </div>
   <div class="art"><Workstation /></div>
-</section>
+</Container>
 
-<section class="container chapter">
-  <div class="heading">
-    <h2>{home.featuredTitle}</h2>
-    <a class="inline-action" href={projectsPath}>{home.viewAllProjects} <span aria-hidden="true">→</span></a>
-  </div>
+<Section compact title={home.featuredTitle} class="home-chapter">
+  <ActionLink slot="action" href={projectsPath} arrow="right" accentArrow>
+    {home.viewAllProjects}
+  </ActionLink>
   <div class="work">
-    {featured.map(project => {
-      const card = projectPresentation(project, locale);
-      return (
-        <a class="repo" href={project.html_url} target="_blank" rel="noopener noreferrer">
-          <img src={card.image} alt="" width="54" height="54" />
-          <h3>{card.title}</h3>
-          <span class="arrow" aria-hidden="true">↗</span>
-          <p>{card.summary}</p>
-        </a>
-      );
-    })}
+    {
+      featured.map((project) => {
+        const card = projectPresentation(project, locale);
+        return (
+          <Card
+            as="a"
+            href={project.html_url}
+            external
+            interactive
+            padding="spacious"
+            class="repo"
+          >
+            <img src={card.image} alt="" width="54" height="54" />
+            <h3>{card.title}</h3>
+            <span class="arrow" aria-hidden="true">↗</span>
+            <p>{card.summary}</p>
+          </Card>
+        );
+      })
+    }
   </div>
-</section>
+</Section>
 
-<section class="container chapter split">
+<Section compact containerClass="split" class="home-chapter">
   <div>
-    <h2>{home.hardwareTitle}</h2>
-    <p>{home.hardwareLead}</p>
-    <a class="inline-action" href={getRoutePath(locale,'hardware')}>{home.viewHardwarePage} <span aria-hidden="true">→</span></a>
+    <h2 class="ui-section-title">{home.hardwareTitle}</h2>
+    <p class="chapter-copy">{home.hardwareLead}</p>
+    <ActionLink href={getRoutePath(locale, 'hardware')} arrow="right" accentArrow>
+      {home.viewHardwarePage}
+    </ActionLink>
   </div>
-  <ul>{dict.hardware.services.map(service => <li>{service.title}</li>)}</ul>
-</section>
+  <BulletList
+    items={dict.hardware.services.map((service) => service.title)}
+    marker="plus"
+    divided
+  />
+</Section>
 
-<section class="container chapter split">
+<Section compact containerClass="split" class="home-chapter">
   <div>
-    <h2>{home.careerTitle}</h2>
-    <p>{home.careerLead}</p>
-    <a class="inline-action" href={getRoutePath(locale,'experience')}>{home.viewExperiencePage} <span aria-hidden="true">→</span></a>
+    <h2 class="ui-section-title">{home.careerTitle}</h2>
+    <p class="chapter-copy">{home.careerLead}</p>
+    <ActionLink href={getRoutePath(locale, 'experience')} arrow="right" accentArrow>
+      {home.viewExperiencePage}
+    </ActionLink>
   </div>
-  <div>
+  <div class="career-highlights">
     <h3>{company.company}</h3>
-    <p>{role.title} · {role.period}</p>
+    <p class="chapter-copy ui-num">{role.title} · {role.period}</p>
     <h3>{degree.institution}</h3>
-    <p>{degree.degree} · {degree.period}</p>
+    <p class="chapter-copy ui-num">{degree.degree} · {degree.period}</p>
   </div>
-</section>
+</Section>
 
 <style>
-  .hero, .split, .work { display: grid; align-items: center; gap: 2rem; }
-  .hero { padding-block: clamp(3.5rem, 7vw, 7rem); }
-  .location, .actions, .heading { display: flex; align-items: center; }
-  .location { gap: .45rem; color: var(--ink-secondary); font-size: .85rem; }
-  h1 span, .location svg, .inline-action span { color: var(--secondary); }
-  .role { color: var(--accent); }
-  h1 { font-size: clamp(2.5rem, 12vw, 5.8rem); letter-spacing: -.068em; line-height: 1.1; margin: 1rem 0 .45rem; font-weight: 600; }
-  .role { font-size: clamp(1.23rem, 2.35vw, 2rem); font-weight: 500; letter-spacing: -.035em; }
-  .bio { font-size: var(--text-lead); max-width: 46ch; color: var(--ink-secondary); margin: 1.25rem 0 2rem; }
-  .actions { gap: .35rem; }
-  .actions .btn { padding: .95rem 1.4rem; margin-right: .8rem; gap: 1rem; }
-  .actions span, .heading span { font-size: 1.35rem; line-height: .85; }
-  .social { display: grid; place-items: center; width: 44px; height: 44px; transition: transform .25s, color .25s; }
-  .social:hover { color: var(--secondary); transform: translateY(-3px); }
-  .art { width: 100%; max-width: 31rem; justify-self: center; }
-  .chapter { border-top: 1px solid var(--rule); padding-block: clamp(2.6rem, 4.5vw, 4.25rem); }
-  .heading { justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-  h2 { font-size: var(--text-h2); line-height: 1.15; letter-spacing: -.045em; font-weight: 600; }
-  h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.03em; }
-  .work { gap: 1.4rem; align-items: stretch; }
-  .repo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; text-decoration: none; border: 1px solid var(--rule); border-radius: 1rem; padding: clamp(1.25rem, 2vw, 2rem); transition: transform .3s, border-color .3s; }
-  .repo img { border-radius: .7rem; }
-  .repo:hover { transform: translateY(-4px); border-color: var(--secondary); }
-  .repo p { grid-column: 1/-1; }
-  .arrow { font-size: 1.6rem; line-height: 1; }
-  .chapter p { color: var(--ink-secondary); }
-  .split { align-items: start; }
-  .split p { margin: 1rem 0; max-width: 44ch; }
-  .split h3 + p { margin-top: .25rem; }
-  ul { list-style: none; padding: 0; }
-  li { padding: .7rem 0; border-bottom: 1px solid var(--rule); font-weight: 500; }
-  li::before { content: '+'; margin-right: 1rem; color: var(--secondary); }
+  .hero,
+  .work {
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .hero {
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+  }
+
+  .location,
+  .actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .location {
+    gap: 0.45rem;
+    color: var(--ink-secondary);
+    font-size: var(--text-mono);
+  }
+
+  h1 span,
+  .location :global(svg) {
+    color: var(--secondary);
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+    margin: var(--space-4) 0 0.45rem;
+    font-weight: var(--weight-semibold);
+  }
+
+  .role {
+    color: var(--accent);
+    font-size: var(--text-subtitle);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .bio {
+    font-size: var(--text-lead);
+    max-inline-size: 46ch;
+    color: var(--ink-secondary);
+    margin-block: var(--space-5) var(--space-8);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .actions :global(.ui-btn--lg) {
+    margin-inline-end: var(--space-2);
+  }
+
+  .art {
+    inline-size: 100%;
+    max-inline-size: 31rem;
+    justify-self: center;
+  }
+
+  .work {
+    gap: var(--space-6);
+    align-items: stretch;
+  }
+
+  .repo {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .repo img {
+    border-radius: var(--radius-media);
+  }
+
+  .repo h3,
+  .career-highlights h3 {
+    font-size: var(--text-h3-lg);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .repo p {
+    grid-column: 1 / -1;
+    color: var(--ink-secondary);
+  }
+
+  .arrow {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .home-chapter :global(.split) {
+    display: grid;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .chapter-copy {
+    color: var(--ink-secondary);
+    margin-block: var(--space-4);
+    max-inline-size: 44ch;
+  }
+
+  .career-highlights h3 + .chapter-copy {
+    margin-block-start: var(--space-1);
+  }
+
   @media (min-width: 48rem) {
-    .hero { grid-template-columns: 1.16fr 1fr; }
-    h1 { font-size: min(6.65vw, 5.55rem); }
-    .split { grid-template-columns: 1fr 1fr; }
+    .hero {
+      grid-template-columns: 1.16fr 1fr;
+    }
+
+    .home-chapter :global(.split) {
+      grid-template-columns: 1fr 1fr;
+    }
   }
+
   @media (min-width: 60rem) {
-    .work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .work {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
+
   @media (prefers-reduced-motion: no-preference) {
-    .intro > *, .art { animation: enter .75s cubic-bezier(.18,.8,.3,1) backwards; }
-    .role { animation-delay: .08s; }
-    .bio, .art { animation-delay: .16s; }
-    .actions { animation-delay: .24s; }
+    .intro > *,
+    .art {
+      animation: ui-enter 0.75s var(--ease-enter) backwards;
+    }
+
+    .role {
+      animation-delay: 0.08s;
+    }
+
+    .bio,
+    .art {
+      animation-delay: 0.16s;
+    }
+
+    .actions {
+      animation-delay: 0.24s;
+    }
   }
 </style>

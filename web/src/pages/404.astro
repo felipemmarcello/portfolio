@@ -1,4 +1,5 @@
 ---
+import { Button, PageIntro } from '@ui';
 import { en } from '../i18n/en';
 import { pt } from '../i18n/pt';
 import DatasheetLayout from '../layouts/DatasheetLayout.astro';
@@ -11,19 +12,19 @@ import DatasheetLayout from '../layouts/DatasheetLayout.astro';
   description={pt.notFound.lead}
   isNotFound={true}
 >
-  <section class="page-intro not-found">
-    <div class="container">
-      <span class="section-kicker">{pt.notFound.code} / {en.notFound.code}</span>
-      <h1>{pt.notFound.title}</h1>
-      <p class="page-intro-lead">{pt.notFound.lead}</p>
-      <p class="not-found-en" lang="en">{en.notFound.lead}</p>
+  <PageIntro
+    kicker={`${pt.notFound.code} / ${en.notFound.code}`}
+    title={pt.notFound.title}
+    lead={pt.notFound.lead}
+    class="not-found"
+  >
+    <p class="not-found-en" lang="en">{en.notFound.lead}</p>
 
-      <div class="not-found-actions">
-        <a href="/" class="btn btn-primary">{pt.notFound.backPt}</a>
-        <a href="/en" class="btn btn-secondary">{pt.notFound.backEn}</a>
-      </div>
+    <div class="not-found-actions">
+      <Button href="/" variant="primary" size="md">{pt.notFound.backPt}</Button>
+      <Button href="/en" variant="secondary" size="md">{pt.notFound.backEn}</Button>
     </div>
-  </section>
+  </PageIntro>
 </DatasheetLayout>
 
 <style>
@@ -32,7 +33,7 @@ import DatasheetLayout from '../layouts/DatasheetLayout.astro';
   }
 
   .not-found-en {
-    margin-block-start: 0.45rem;
+    margin-block-start: var(--space-2);
     color: var(--ink-muted);
     max-inline-size: 62ch;
   }
@@ -40,7 +41,7 @@ import DatasheetLayout from '../layouts/DatasheetLayout.astro';
   .not-found-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-block-start: 1.75rem;
+    gap: var(--space-3);
+    margin-block-start: var(--space-6);
   }
 </style>

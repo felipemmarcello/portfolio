@@ -1,0 +1,25 @@
+---
+import type { BulletMarker } from '../tokens';
+
+interface Props {
+  items: readonly string[];
+  marker?: BulletMarker;
+  divided?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { items, marker = 'plus', divided = false, class: className, ...rest } = Astro.props;
+---
+
+<ul
+  class:list={[
+    'ui-bullet-list',
+    `ui-bullet-list--${marker}`,
+    divided && 'ui-bullet-list--divided',
+    className,
+  ]}
+  {...rest}
+>
+  {items.map((item) => <li>{item}</li>)}
+</ul>

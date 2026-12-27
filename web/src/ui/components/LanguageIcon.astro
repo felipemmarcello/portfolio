@@ -1,12 +1,14 @@
 ---
-import { resolveLanguageIcon } from '../lib/language-icons';
+import { resolveLanguageIcon } from '../../lib/language-icons';
 
 interface Props {
   language: string;
   size?: number;
+  class?: string;
+  [key: string]: unknown;
 }
 
-const { language, size = 15 } = Astro.props;
+const { language, size = 15, class: className, ...rest } = Astro.props;
 const spec = resolveLanguageIcon(language);
 ---
 
@@ -16,7 +18,9 @@ const spec = resolveLanguageIcon(language);
   height={size}
   aria-hidden="true"
   focusable="false"
+  class={className}
   style={`color: ${spec.color}; flex-shrink: 0;`}
+  {...rest}
 >
   {spec.shapes.map((shape) => {
     if (shape.tag === 'path') return <path {...shape.attrs} />;

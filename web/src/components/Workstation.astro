@@ -2,7 +2,7 @@
 const vents = Array.from({ length: 13 }, (_, i) => i * 4);
 const keys = Array.from({ length: 15 }, (_, i) => i * 10);
 ---
-<svg class="workstation" viewBox="0 0 420 346" fill="white" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<svg class="workstation" viewBox="0 0 420 346" fill="var(--bg-paper)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
   <defs>
     <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4">
       <rect width="4" height="4" fill="var(--bg-surface-strong)" stroke="none"/>
@@ -52,7 +52,7 @@ const keys = Array.from({ length: 15 }, (_, i) => i * 10);
     <rect x="10" y="10" width="146" height="103" rx="10" fill="url(#dots)"/>
     <path d="M22 102Q16 62 21 28Q22 20 31 19Q83 15 137 19Q146 20 147 29Q151 61 147 95Q146 103 137 104Q83 108 30 104Q24 104 22 102Z" fill="url(#scan)"/>
     <path d="M29 53L30 34Q31 27 38 27L60 26M66 26h4" fill="none" stroke="var(--secondary)" stroke-width="3"/>
-    <g stroke="white" stroke-width="6" stroke-linecap="square" fill="none">
+    <g stroke="var(--ink-on-dark)" stroke-width="6" stroke-linecap="square" fill="none">
       <path d="M62 48L78 61L62 74"/>
       <path class="cursor" d="M88 74h20"/>
     </g>

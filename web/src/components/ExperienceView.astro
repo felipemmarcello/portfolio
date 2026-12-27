@@ -1,7 +1,8 @@
 ---
+import { Card, MetaSplit, PageIntro, Section } from '@ui';
+import type { SiteDictionary } from '../i18n/types';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import SkillsMatrix from './SkillsMatrix.astro';
-import type { SiteDictionary } from '../i18n/types';
 
 interface Props {
   dict: SiteDictionary;
@@ -10,87 +11,48 @@ interface Props {
 const { dict } = Astro.props;
 ---
 
-<section class="page-intro">
-  <div class="container">
-    <span class="section-kicker">{dict.experience.kicker}</span>
-    <h1>{dict.experience.title}</h1>
-    <p class="page-intro-lead">{dict.experience.lead}</p>
-  </div>
-</section>
+<PageIntro title={dict.experience.title} lead={dict.experience.lead} />
 
-<section class="section-block">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-kicker">{dict.experience.workKicker}</span>
-      <h2 class="section-title">{dict.experience.workTitle}</h2>
-    </div>
-    <ExperienceTimeline dict={dict} />
-  </div>
-</section>
+<Section title={dict.experience.workTitle}>
+  <ExperienceTimeline dict={dict} />
+</Section>
 
-<section class="section-block">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-kicker">{dict.experience.educationKicker}</span>
-      <h2 class="section-title">{dict.experience.educationTitle}</h2>
-    </div>
-
-    <div class="edu-list">
-      {
-        dict.experience.education.map((edu) => (
-          <article class="edu-card">
-            <div class="edu-meta">
-              <span class="edu-period mono">{edu.period}</span>
+<Section title={dict.experience.educationTitle}>
+  <div class="edu-list">
+    {
+      dict.experience.education.map((edu) => (
+        <Card surface="subtle" strongBorder padding="default">
+          <MetaSplit>
+            <Fragment slot="aside">
+              <span class="edu-period ui-num--mono">{edu.period}</span>
               <span class="edu-loc mono">{edu.location}</span>
-            </div>
+            </Fragment>
             <div class="edu-body">
               <h3>{edu.degree}</h3>
               <p class="edu-inst">{edu.institution}</p>
               <p class="edu-notes">{edu.notes}</p>
             </div>
-          </article>
-        ))
-      }
-    </div>
+          </MetaSplit>
+        </Card>
+      ))
+    }
   </div>
-</section>
+</Section>
 
-<section class="section-block">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-kicker">{dict.experience.skillsKicker}</span>
-      <h2 class="section-title">{dict.experience.skillsTitle}</h2>
-      <p class="section-lead">{dict.experience.skillsLead}</p>
-    </div>
-    <SkillsMatrix dict={dict} />
-  </div>
-</section>
+<Section title={dict.experience.skillsTitle} lead={dict.experience.skillsLead}>
+  <SkillsMatrix dict={dict} />
+</Section>
 
 <style>
   .edu-list {
     display: grid;
-    gap: 1.25rem;
-  }
-
-  .edu-card {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1.5rem;
-    border: 1px solid var(--rule-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .edu-meta {
-    display: grid;
-    align-content: start;
-    gap: 0.3rem;
+    gap: var(--space-5);
   }
 
   .edu-period {
     font-size: var(--text-mono-xs);
     color: var(--accent);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   .edu-loc {
@@ -105,24 +67,17 @@ const { dict } = Astro.props;
 
   .edu-body h3 {
     font-size: var(--text-h3);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
   }
 
   .edu-inst {
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     color: var(--ink-primary);
   }
 
   .edu-notes {
-    font-size: 0.95rem;
+    font-size: var(--text-body-sm);
     color: var(--ink-secondary);
     max-inline-size: 62ch;
-  }
-
-  @media (min-width: 54rem) {
-    .edu-card {
-      grid-template-columns: minmax(14rem, 19rem) 1fr;
-      gap: 2rem;
-    }
   }
 </style>

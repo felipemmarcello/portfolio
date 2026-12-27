@@ -9,7 +9,8 @@ Bilingual (**PT-BR** / **EN**) engineering portfolio built with **Astro** (stati
   - `GET /api/health` — minimal health endpoint.
   - `GET /api/github/projects` — fetches public repositories and per-repo language composition from the GitHub REST API within Free Plan subrequest/connection limits, with edge caching and verified static fallback.
   - `GET /api/contact` — serves direct contact channels on user interaction from **Cloudflare Secrets** (protected by Fetch Metadata same-origin checks, `Cache-Control: no-store`, and `X-Robots-Tag: noindex, nofollow`) so personal e-mail and phone numbers are never committed to Git or exposed in static HTML.
-- **`web/`**: Bilingual Astro static site (`/` · `/projetos` · `/hardware` · `/trajetoria` and `/en` · `/en/projects` · `/en/hardware` · `/en/experience`) with self-hosted `IBM Plex Sans` & `IBM Plex Mono` fonts, self-hosted SVG language icons, strict CSP `_headers`, and native Cross-Document View Transitions.
+- **`web/`**: Bilingual Astro static site (`/` · `/projetos` · `/hardware` · `/trajetoria` · `/contato` and `/en` · `/en/projects` · `/en/hardware` · `/en/experience` · `/en/contact`) with self-hosted `IBM Plex Sans` & `IBM Plex Mono` fonts, self-hosted SVG language icons, strict CSP `_headers`, and native Cross-Document View Transitions.
+- **`web/src/ui/` (`@ui`)**: Single source of truth for the site's design system and standard components — design tokens (`tokens.css`: colors, typography, tabular numbers, borders, radii, standardized button sizes, spacing, motion), `@layer`-ordered CSS, 15 typed Astro UI primitives exported from `web/src/ui/index.ts`, SSR/client class contracts (`@ui/contracts`), and normative documentation in `web/src/ui/STANDARDS.md`. All tabs and future additions must consume their styling and UI components from `@ui` (enforced via `AGENTS.md`).
 
 ## Local Development
 

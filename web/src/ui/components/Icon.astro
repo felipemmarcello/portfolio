@@ -1,0 +1,143 @@
+---
+import type { IconName } from '../tokens';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { name, size, class: className, ...rest } = Astro.props;
+---
+
+{
+  name === 'brand' && (
+    <svg
+      viewBox="0 0 58 36"
+      width={size ?? 54}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      {...rest}
+    >
+      <path d="M1 34 9 2h22l-2 7H15l-1.5 6H25l-2 7H12L9 34ZM24 34 32 2h7l2 16L51 2h7l-8 32h-8l4-16-9 13-2-13-5 16Z" />
+    </svg>
+  )
+}
+
+{
+  name === 'menu' && (
+    <svg
+      viewBox="0 0 24 24"
+      width={size ?? 18}
+      height={size ?? 18}
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      {...rest}
+    >
+      <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8" />
+      <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.8" />
+      <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+  )
+}
+
+{
+  name === 'pin' && (
+    <svg
+      width={size ?? 17}
+      height={size ?? 17}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      {...rest}
+    >
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  )
+}
+
+{
+  name === 'github' && (
+    <svg
+      viewBox="0 0 24 24"
+      width={size ?? 24}
+      height={size ?? 24}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      {...rest}
+    >
+      <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.2 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z" />
+    </svg>
+  )
+}
+
+{
+  name === 'linkedin' && (
+    <svg
+      viewBox="0 0 24 24"
+      width={size ?? 23}
+      height={size ?? 23}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      {...rest}
+    >
+      <path
+        fill-rule="evenodd"
+        d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9v10h3V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5.5c0-2.7 3.5-2.9 3.5 0V19h3v-6c0-5-4.8-5-6.5-2.7V9Z"
+      />
+    </svg>
+  )
+}
+
+{
+  name === 'mail' && (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width={size ?? 18}
+      height={size ?? 18}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      class={className}
+      {...rest}
+    >
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 6 9 7 9-7" />
+    </svg>
+  )
+}
+
+{
+  name === 'copy' && (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width={size ?? 18}
+      height={size ?? 18}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      class={className}
+      {...rest}
+    >
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1" />
+    </svg>
+  )
+}

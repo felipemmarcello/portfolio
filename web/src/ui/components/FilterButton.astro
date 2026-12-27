@@ -1,0 +1,28 @@
+---
+import { UI_CLASSES } from '../contracts';
+import LanguageIcon from './LanguageIcon.astro';
+
+interface Props {
+  value: string;
+  label: string;
+  count: number;
+  active?: boolean;
+  iconKey?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { value, label, count, active = false, iconKey, class: className, ...rest } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={[UI_CLASSES.filterBtn, className]}
+  data-lang-filter={value}
+  aria-pressed={active ? 'true' : 'false'}
+  {...rest}
+>
+  {iconKey && <LanguageIcon language={iconKey} size={17} />}
+  <span>{label}</span>
+  <span class={UI_CLASSES.filterCount}>{count}</span>
+</button>

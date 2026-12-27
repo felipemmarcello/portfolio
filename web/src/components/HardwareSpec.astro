@@ -1,4 +1,5 @@
 ---
+import { BulletList, Card } from '@ui';
 import type { SiteDictionary } from '../i18n/types';
 
 interface Props {
@@ -12,7 +13,7 @@ const { dict, compact = false } = Astro.props;
 <div class:list={['hw-grid', { 'hw-grid--compact': compact }]}>
   {
     dict.hardware.services.map((service) => (
-      <article class="hw-cell">
+      <Card surface="paper" padding="default" class="hw-cell">
         <div class="hw-head">
           <span class="hw-target mono">{service.target}</span>
         </div>
@@ -23,14 +24,10 @@ const { dict, compact = false } = Astro.props;
         {!compact && (
           <div class="hw-checklist-wrap">
             <h4 class="hw-subhead mono">{dict.hardware.checklistHeading}</h4>
-            <ul class="hw-checklist">
-              {service.checklist.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            <BulletList items={service.checklist} marker="dash" />
           </div>
         )}
-      </article>
+      </Card>
     ))
   }
 </div>
@@ -39,17 +36,13 @@ const { dict, compact = false } = Astro.props;
   .hw-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: var(--space-5);
   }
 
   .hw-cell {
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
-    padding: 1.5rem;
-    border: 1px solid var(--rule);
-    border-radius: 1rem;
-    background-color: var(--bg-paper);
   }
 
   .hw-head {
@@ -57,11 +50,10 @@ const { dict, compact = false } = Astro.props;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: var(--space-2);
     padding-block-end: 0.65rem;
-    border-block-end: 1px solid var(--rule);
+    border-block-end: var(--border-default);
   }
-
 
   .hw-target {
     font-size: var(--text-mono-xs);
@@ -70,49 +62,27 @@ const { dict, compact = false } = Astro.props;
 
   .hw-title {
     font-size: var(--text-h3);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
   }
 
   .hw-summary {
-    font-size: 0.95rem;
+    font-size: var(--text-body-sm);
     color: var(--ink-secondary);
   }
 
   .hw-checklist-wrap {
     margin-block-start: auto;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px dashed var(--rule);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-dashed);
   }
 
   .hw-subhead {
     font-size: var(--text-mono-xs);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-mono-wide);
     color: var(--accent);
-    margin-block-end: 0.55rem;
-  }
-
-  .hw-checklist {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .hw-checklist li {
-    position: relative;
-    padding-inline-start: 1.15rem;
-    font-size: 0.9rem;
-    color: var(--ink-primary);
-  }
-
-  .hw-checklist li::before {
-    content: '—';
-    position: absolute;
-    inset-inline-start: 0;
-    color: var(--secondary);
-    font-family: var(--font-mono);
+    margin-block-end: var(--space-2);
   }
 
   @media (min-width: 48rem) {

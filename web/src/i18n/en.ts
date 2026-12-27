@@ -58,7 +58,6 @@ export const en: SiteDictionary = {
     viewExperiencePage: 'Experience and education',
   },
   projects: {
-    kicker: 'Public Repositories',
     title: 'Projects & Languages',
     lead: 'Browse my public GitHub repositories or filter projects by language.',
     filterLabel: 'Filter projects by language',
@@ -75,7 +74,6 @@ export const en: SiteDictionary = {
     emptyFilter: 'No projects match the selected language filter.',
   },
   hardware: {
-    kicker: 'Technical Workbench Service',
     title: 'Hardware Maintenance',
     lead: 'Hands-on desktop and laptop servicing following disciplined bench checklists, compatibility checks, and thermal validation prior to hand-off.',
     serviceAreaBadge: 'Available in Sorocaba, SP & nearby region',
@@ -135,7 +133,6 @@ export const en: SiteDictionary = {
     ],
     checklistHeading: 'Workbench checklist',
     targetLabel: 'Best for',
-    processKicker: 'Service Workflow',
     processTitle: 'How servicing works',
     processSteps: [
       {
@@ -170,10 +167,8 @@ export const en: SiteDictionary = {
     emailSubject: 'Hardware maintenance inquiry',
   },
   experience: {
-    kicker: 'Technical Resume',
     title: 'Experience & Skills',
     lead: 'Corporate IT experience, Computer Engineering degree from UniFacens, and a multidisciplinary engineering toolkit.',
-    workKicker: 'Work Experience',
     workTitle: 'Professional timeline',
     companies: [
       {
@@ -236,7 +231,6 @@ export const en: SiteDictionary = {
         ],
       },
     ],
-    educationKicker: 'Education',
     educationTitle: 'Academic background',
     education: [
       {
@@ -248,7 +242,6 @@ export const en: SiteDictionary = {
           'Coursework spanning algorithms, computer architecture, relational databases, networking, statistics, software engineering, and hardware.',
       },
     ],
-    skillsKicker: 'Skills Matrix',
     skillsTitle: 'Technical domains',
     skillsLead: 'Organized by real production areas — no arbitrary skill percentage bars.',
     skillGroups: [
@@ -300,6 +293,22 @@ export const en: SiteDictionary = {
     ],
   },
   contact: {
+    title: 'What can we build together?',
+    lead: 'Choose a project type to start a conversation on WhatsApp.',
+    start: 'Start a project',
+    general: 'Other inquiries',
+    projects: {
+      code: {
+        title: 'Programming',
+        description: 'Custom websites, apps, APIs and automation.',
+        prefill: 'Hi Felipe! I’d like to discuss a programming project. My idea is…',
+      },
+      hardware: {
+        title: 'Hardware',
+        description: 'PC builds, upgrades, electronics and prototypes.',
+        prefill: 'Hi Felipe! I’d like to discuss a hardware project. My idea is…',
+      },
+    },
     whatsappLabel: 'WhatsApp',
     emailLabel: 'Send E-mail',
     copyEmailLabel: 'Copy E-mail',

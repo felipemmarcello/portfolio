@@ -1,0 +1,54 @@
+---
+import type { CardPadding, CardSurface, CardTone } from '../tokens';
+
+interface Props {
+  as?: 'article' | 'div' | 'section' | 'li' | 'a';
+  surface?: CardSurface;
+  padding?: CardPadding;
+  strongBorder?: boolean;
+  interactive?: boolean;
+  tone?: CardTone;
+  href?: string;
+  external?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  as,
+  surface = 'paper',
+  padding = 'default',
+  strongBorder = false,
+  interactive = false,
+  tone,
+  href,
+  external = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = as ?? (href ? 'a' : 'article');
+const linkAttrs =
+  Tag === 'a' && href
+    ? {
+        href,
+        ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+      }
+    : {};
+---
+
+<Tag
+  class:list={[
+    'ui-card',
+    `ui-card--${surface}`,
+    `ui-card--pad-${padding}`,
+    strongBorder && 'ui-card--strong',
+    interactive && 'ui-card--interactive',
+    tone && `ui-card--tone-${tone}`,
+    className,
+  ]}
+  {...linkAttrs}
+  {...rest}
+>
+  <slot />
+</Tag>

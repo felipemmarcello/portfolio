@@ -1,0 +1,54 @@
+---
+import { UI_CLASSES } from '../contracts';
+import type { ArrowDirection } from '../tokens';
+
+interface Props {
+  href: string;
+  variant?: 'default' | 'github';
+  arrow?: ArrowDirection;
+  accentArrow?: boolean;
+  external?: boolean;
+  prefetch?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'default',
+  arrow = 'none',
+  accentArrow = false,
+  external = false,
+  prefetch = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const arrowSymbol = arrow === 'right' ? '→' : arrow === 'up-right' ? '↗' : null;
+---
+
+<a
+  href={href}
+  class:list={[
+    UI_CLASSES.actionLink,
+    variant === 'github' && UI_CLASSES.actionLinkGithub,
+    className,
+  ]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  data-astro-prefetch={prefetch ? '' : undefined}
+  {...rest}
+>
+  <slot />
+  {arrowSymbol && (
+    <span
+      class:list={[
+        UI_CLASSES.actionLinkArrow,
+        accentArrow && 'ui-action-link__arrow--accent',
+      ]}
+      aria-hidden="true"
+    >
+      {arrowSymbol}
+    </span>
+  )}
+</a>

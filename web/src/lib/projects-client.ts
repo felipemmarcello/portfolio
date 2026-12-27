@@ -1,7 +1,8 @@
+import { UI_CLASSES } from '@ui/contracts';
 import { projectPresentation } from '../data/project-summaries';
-import { createLanguageIconElement } from './language-icons';
-import { newestFirst } from './project-order';
 import type { AvailableLanguage, ProjectItem, ProjectsApiResponse } from '../i18n/types';
+import { createLanguageIconElement } from './language-icons';
+import { alphabeticalLanguages, newestFirst } from './project-order';
 
 interface LabelsConfig {
   locale: 'pt-br' | 'en';
@@ -39,14 +40,14 @@ function buildProjectCard(
   labels: LabelsConfig,
 ): HTMLElement {
   const article = document.createElement('article');
-  article.className = 'project-card';
+  article.className = UI_CLASSES.projectCard;
   article.dataset.projectCard = project.name;
   article.dataset.languages = project.languages.map((l) => l.name).join(',');
 
   const meta = document.createElement('div');
-  meta.className = 'project-meta mono';
+  meta.className = UI_CLASSES.projectMeta;
   const updatedSpan = document.createElement('span');
-  updatedSpan.className = 'visually-hidden';
+  updatedSpan.className = UI_CLASSES.visuallyHidden;
   updatedSpan.textContent = labels.updatedLabel + ': ';
   meta.append(updatedSpan, formatMonthYear(project.updated_at, labels.dateLocale));
 
@@ -58,20 +59,20 @@ function buildProjectCard(
 
   const card = projectPresentation(project, labels.locale);
   const content = document.createElement('div');
-  content.className = 'project-content';
+  content.className = UI_CLASSES.projectContent;
   const art = document.createElement('img');
-  art.className = 'project-art';
+  art.className = UI_CLASSES.projectArt;
   art.src = card.image;
   art.alt = '';
   art.width = art.height = 180;
   content.appendChild(art);
   const copy = document.createElement('div');
-  copy.className = 'project-copy';
+  copy.className = UI_CLASSES.projectCopy;
   content.appendChild(copy);
   article.appendChild(content);
 
   const heading = document.createElement('h3');
-  heading.className = 'project-name';
+  heading.className = UI_CLASSES.projectName;
   if (isSafeHttpsUrl(project.html_url)) {
     const link = document.createElement('a');
     link.href = project.html_url;
@@ -87,22 +88,22 @@ function buildProjectCard(
 
   // Summary
   const summary = document.createElement('p');
-  summary.className = 'project-summary';
+  summary.className = UI_CLASSES.projectSummary;
   summary.textContent = card.summary;
   copy.appendChild(summary);
 
   // Language chips with self-hosted SVG icons (DOM createElementNS, zero innerHTML)
   if (project.languages.length > 0) {
     const langsWrap = document.createElement('div');
-    langsWrap.className = 'project-langs';
+    langsWrap.className = UI_CLASSES.projectLangs;
 
     const list = document.createElement('ul');
-    list.className = 'lang-chip-list';
+    list.className = UI_CLASSES.langChipList;
     for (const lang of project.languages) {
       const li = document.createElement('li');
-      li.className = 'lang-chip';
+      li.className = UI_CLASSES.langChip;
       li.title = lang.name;
-      li.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 22));
+      li.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 20));
 
       const nameSpan = document.createElement('span');
       nameSpan.className = 'lang-name';
@@ -110,7 +111,7 @@ function buildProjectCard(
       li.appendChild(nameSpan);
 
       const pctSpan = document.createElement('span');
-      pctSpan.className = 'lang-chip-pct';
+      pctSpan.className = UI_CLASSES.langChipPct;
       pctSpan.textContent = `${lang.percentage.toLocaleString(labels.dateLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
       li.appendChild(pctSpan);
 
@@ -122,18 +123,19 @@ function buildProjectCard(
 
   // Actions
   const actions = document.createElement('div');
-  actions.className = 'project-actions';
+  actions.className = UI_CLASSES.projectActions;
   if (isSafeHttpsUrl(project.html_url)) {
     const repoLink = document.createElement('a');
     repoLink.href = project.html_url;
     repoLink.target = '_blank';
     repoLink.rel = 'noopener noreferrer';
-    repoLink.className = 'inline-action project-github';
+    repoLink.className = `${UI_CLASSES.actionLink} ${UI_CLASSES.actionLinkGithub}`;
     repoLink.setAttribute('aria-label', `${labels.openRepo}: ${card.title}`);
 
     const textSpan = document.createElement('span');
     textSpan.textContent = 'GitHub';
     const arrow = document.createElement('span');
+    arrow.className = UI_CLASSES.actionLinkArrow;
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '↗';
     repoLink.appendChild(textSpan);
@@ -145,12 +147,13 @@ function buildProjectCard(
     demoLink.href = project.homepage;
     demoLink.target = '_blank';
     demoLink.rel = 'noopener noreferrer';
-    demoLink.className = 'inline-action';
+    demoLink.className = UI_CLASSES.actionLink;
     demoLink.setAttribute('aria-label', `${labels.openDemo}: ${card.title}`);
 
     const textSpan = document.createElement('span');
     textSpan.textContent = labels.openDemo;
     const arrow = document.createElement('span');
+    arrow.className = UI_CLASSES.actionLinkArrow;
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '↗';
     demoLink.appendChild(textSpan);
@@ -233,31 +236,31 @@ export function initProjectsBrowser(): void {
 
     const allBtn = document.createElement('button');
     allBtn.type = 'button';
-    allBtn.className = 'filter-btn mono';
+    allBtn.className = UI_CLASSES.filterBtn;
     allBtn.dataset.langFilter = 'ALL';
     allBtn.setAttribute('aria-pressed', activeFilter === 'ALL' ? 'true' : 'false');
 
     const allLabel = document.createElement('span');
     allLabel.textContent = labels.filterAll;
     const allCount = document.createElement('span');
-    allCount.className = 'filter-count';
+    allCount.className = UI_CLASSES.filterCount;
     allCount.textContent = String(totalCount);
     allBtn.appendChild(allLabel);
     allBtn.appendChild(allCount);
     frag.appendChild(allBtn);
 
-    for (const lang of languages) {
+    for (const lang of alphabeticalLanguages(languages, labels.locale)) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'filter-btn mono';
+      btn.className = UI_CLASSES.filterBtn;
       btn.dataset.langFilter = lang.name;
       btn.setAttribute('aria-pressed', activeFilter === lang.name ? 'true' : 'false');
 
-      btn.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 14));
+      btn.appendChild(createLanguageIconElement(lang.icon_key || lang.name, 17));
       const nameSpan = document.createElement('span');
       nameSpan.textContent = lang.name;
       const countSpan = document.createElement('span');
-      countSpan.className = 'filter-count';
+      countSpan.className = UI_CLASSES.filterCount;
       countSpan.textContent = String(lang.count);
 
       btn.appendChild(nameSpan);
@@ -299,7 +302,7 @@ export function initProjectsBrowser(): void {
         if (data.source === 'github_live') {
           if (labels.statusLive) {
             statusText.textContent = labels.statusLive;
-            statusTag.classList.add('status-tag--ok');
+            statusTag.classList.add(UI_CLASSES.statusTagOk);
           } else {
             statusTag.closest('.toolbar-status')?.remove();
           }

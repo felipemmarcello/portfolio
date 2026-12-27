@@ -1,4 +1,6 @@
 ---
+import { ActionLink, Button, Card, ContactActions, Container, PageIntro } from '@ui';
+import type { CardTone } from '@ui';
 import { PUBLIC_PROFILE } from '../data/profile';
 import type { SiteDictionary } from '../i18n/types';
 
@@ -7,88 +9,192 @@ interface Props {
 }
 
 const { dict } = Astro.props;
+const { contact } = dict;
+const projectKinds = Object.entries(contact.projects) as Array<
+  [CardTone, SiteDictionary['contact']['projects'][CardTone]]
+>;
+const feedback = {
+  'data-msg-loading': contact.loadingFeedback,
+  'data-msg-unavailable': contact.unavailableFeedback,
+};
 ---
 
-<section class="container page-intro" data-contact-scope>
-  <h1>{dict.nav.items.contact.label}</h1>
-  <div class="contact-actions">
-    <button
-      type="button"
-      class="btn btn-accent"
-      data-contact-action="whatsapp"
-      data-prefill={dict.contact.whatsappGeneralPrefill}
-      data-msg-loading={dict.contact.loadingFeedback}
-      data-msg-unavailable={dict.contact.unavailableFeedback}
-    >
-      <span>{dict.contact.whatsappLabel}</span>
-      <span aria-hidden="true">↗</span>
-    </button>
+<PageIntro title={contact.title} lead={contact.lead} />
 
-    <button
-      type="button"
-      class="btn btn-ghost"
-      data-contact-action="email"
-      data-subject={dict.contact.emailGeneralSubject}
-      data-msg-loading={dict.contact.loadingFeedback}
-      data-msg-unavailable={dict.contact.unavailableFeedback}
-    >
-      <span>{dict.contact.emailLabel}</span>
-    </button>
-
-    <button
-      type="button"
-      class="btn btn-ghost"
-      data-contact-action="copy-email"
-      data-msg-copied={dict.contact.copiedFeedback}
-      data-msg-loading={dict.contact.loadingFeedback}
-      data-msg-unavailable={dict.contact.unavailableFeedback}
-    >
-      <span>{dict.contact.copyEmailLabel}</span>
-    </button>
+<Container as="section" class="contact-body">
+  <div class="projects">
+    {
+      projectKinds.map(([kind, project]) => (
+        <Card
+          as="article"
+          tone={kind}
+          padding="none"
+          class="contact-card"
+          data-contact-scope
+        >
+          <img src={`/contact-${kind}.svg`} width="400" height="220" alt="" />
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+          <div class="contact-card-actions">
+            <Button
+              variant="tone"
+              size="lg"
+              arrow="up-right"
+              data-contact-action="whatsapp"
+              data-prefill={project.prefill}
+              {...feedback}
+            >
+              {contact.start}
+              <span class="visually-hidden"> — {project.title}, WhatsApp</span>
+            </Button>
+            <p class="ui-contact-status contact-card-status" role="status" data-contact-status></p>
+          </div>
+        </Card>
+      ))
+    }
   </div>
-  <p class="contact-status mono" aria-live="polite" data-contact-status></p>
-  <div class="profiles">
-    <a
-      href={PUBLIC_PROFILE.linkedinUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>LinkedIn</span>
-      <span aria-hidden="true">↗</span>
-    </a>
 
-    <a
-      href={PUBLIC_PROFILE.githubUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>GitHub</span>
-      <span aria-hidden="true">↗</span>
-    </a>
-  </div>
-</section>
+  <section class="general" data-contact-scope>
+    <h2>{contact.general}</h2>
+    <ContactActions
+      whatsappLabel={contact.whatsappLabel}
+      whatsappPrefill={contact.whatsappGeneralPrefill}
+      whatsappVariant="ghost"
+      emailLabel={contact.emailLabel}
+      emailSubject={contact.emailGeneralSubject}
+      emailVariant="ghost"
+      copyEmailLabel={contact.copyEmailLabel}
+      copyEmailVariant="ghost"
+      copiedFeedback={contact.copiedFeedback}
+      loadingFeedback={contact.loadingFeedback}
+      unavailableFeedback={contact.unavailableFeedback}
+      size="md"
+      showIcons
+      includeStatus={false}
+      class="general-actions"
+    />
+    <div class="profiles">
+      <ActionLink href={PUBLIC_PROFILE.linkedinUrl} arrow="up-right" external class="profile-link">
+        <span>LinkedIn</span>
+      </ActionLink>
+      <ActionLink href={PUBLIC_PROFILE.githubUrl} arrow="up-right" external class="profile-link">
+        <span>GitHub</span>
+      </ActionLink>
+    </div>
+    <p class="ui-contact-status general-status" role="status" data-contact-status></p>
+  </section>
+</Container>
 
 <style>
-  .contact-actions,
+  .contact-body {
+    padding-block-end: clamp(var(--space-8), 5vw, 4rem);
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .contact-card {
+    --card-inset: clamp(var(--space-5), 3vw, var(--space-8));
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: var(--space-2);
+    padding-block-end: var(--card-inset);
+  }
+
+  .contact-card img {
+    inline-size: 100%;
+    block-size: clamp(10rem, 18vw, 13.5rem);
+    object-fit: contain;
+    background: radial-gradient(
+        color-mix(in srgb, var(--card-tone) 15%, transparent) 1px,
+        transparent 1.2px
+      )
+      center / 16px 16px var(--card-tint);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
+  .contact-card > :not(img) {
+    margin-inline: var(--card-inset);
+  }
+
+  .contact-card h2 {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-h3-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .contact-card p {
+    color: var(--ink-secondary);
+  }
+
+  .contact-card-actions {
+    margin-block-start: var(--space-3);
+  }
+
+  .contact-card-status {
+    min-block-size: 0;
+  }
+
+  .contact-card-status:not(:empty),
+  .general-status:not(:empty) {
+    margin-block-start: var(--space-2);
+  }
+
+  .general,
   .profiles {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-block-start: 1.5rem;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .general {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-default);
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .general h2 {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
   }
 
   .profiles {
-    gap: 1.5rem;
+    margin-inline-start: auto;
+    gap: var(--space-6);
   }
 
-  .contact-status:not(:empty) {
-    margin-block-start: 1rem;
-    font-size: var(--text-mono-xs);
+  .profile-link {
+    min-block-size: var(--btn-height-sm);
+    color: var(--ink-primary);
+  }
+
+  .general-status {
+    flex-basis: 100%;
+    min-block-size: 0;
+  }
+
+  .general-status:empty {
+    position: absolute;
   }
 
   @media (max-width: 34rem) {
-    .contact-actions {
+    .general-actions {
+      inline-size: 100%;
+      align-items: stretch;
       flex-direction: column;
+    }
+
+    .profiles {
+      margin-inline-start: 0;
     }
   }
 </style>

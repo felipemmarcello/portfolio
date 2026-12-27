@@ -72,7 +72,6 @@ export const pt: SiteDictionary = {
     emptyFilter: 'Nenhum projeto corresponde ao filtro selecionado.',
   },
   hardware: {
-    kicker: 'Serviço Técnico de Bancada',
     title: 'Manutenção de Hardware',
     lead: 'Atendimento técnico em desktops e notebooks com procedimentos padronizados de bancada, peças verificadas e validação térmica antes da entrega.',
     serviceAreaBadge: 'Atendimento em Sorocaba / SP e região',
@@ -132,7 +131,6 @@ export const pt: SiteDictionary = {
     ],
     checklistHeading: 'Procedimentos de bancada',
     targetLabel: 'Indicação',
-    processKicker: 'Fluxo de Atendimento',
     processTitle: 'Como funciona na prática',
     processSteps: [
       {
@@ -167,10 +165,8 @@ export const pt: SiteDictionary = {
     emailSubject: 'Orçamento de manutenção de hardware',
   },
   experience: {
-    kicker: 'Currículo Técnico',
     title: 'Trajetória & Competências',
     lead: 'Experiência profissional consolidada em ambiente corporativo de T.I., graduação em Engenharia da Computação pela UniFacens e base técnica multidisciplinar.',
-    workKicker: 'Experiência Profissional',
     workTitle: 'Atuação em empresas',
     companies: [
       {
@@ -233,7 +229,6 @@ export const pt: SiteDictionary = {
         ],
       },
     ],
-    educationKicker: 'Formação Acadêmica',
     educationTitle: 'Graduação',
     education: [
       {
@@ -245,7 +240,6 @@ export const pt: SiteDictionary = {
           'Formação abrangendo algoritmos, sistemas computacionais, banco de dados, redes, estatística, engenharia de software e hardware.',
       },
     ],
-    skillsKicker: 'Matriz de Competências',
     skillsTitle: 'Domínios técnicos',
     skillsLead:
       'Ferramentas e tecnologias que uso em cada área.',
@@ -298,6 +292,22 @@ export const pt: SiteDictionary = {
     ],
   },
   contact: {
+    title: 'Vamos criar juntos?',
+    lead: 'Escolha o tipo de projeto para começar uma conversa no WhatsApp.',
+    start: 'Iniciar projeto',
+    general: 'Outros assuntos',
+    projects: {
+      code: {
+        title: 'Programação',
+        description: 'Sites, aplicativos, APIs e automações sob medida.',
+        prefill: 'Olá, Felipe! Quero conversar sobre um projeto de programação. Minha ideia é…',
+      },
+      hardware: {
+        title: 'Hardware',
+        description: 'Montagem de PCs, upgrades, eletrônica e protótipos.',
+        prefill: 'Olá, Felipe! Quero conversar sobre um projeto de hardware. Minha ideia é…',
+      },
+    },
     whatsappLabel: 'WhatsApp',
     emailLabel: 'Enviar e-mail',
     copyEmailLabel: 'Copiar e-mail',

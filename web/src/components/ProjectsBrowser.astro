@@ -1,9 +1,9 @@
 ---
-import LanguageIcon from './LanguageIcon.astro';
-import ProjectCard from './ProjectCard.astro';
+import { FilterButton, Section, StatusTag, UI_CLASSES } from '@ui';
 import { FALLBACK_PROJECTS } from '../data/fallback-projects';
-import { newestFirst } from '../lib/project-order';
 import type { SiteDictionary } from '../i18n/types';
+import { alphabeticalLanguages, newestFirst } from '../lib/project-order';
+import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   dict: SiteDictionary;
@@ -13,8 +13,8 @@ const { dict } = Astro.props;
 const initialData = FALLBACK_PROJECTS;
 ---
 
-<section
-  class="section-block projects-browser"
+<Section
+  class="projects-browser"
   data-projects-browser
   data-locale={dict.locale}
   data-date-locale={dict.dateLocale}
@@ -26,56 +26,48 @@ const initialData = FALLBACK_PROJECTS;
   data-updated-label={dict.projects.updatedLabel}
   data-empty-filter={dict.projects.emptyFilter}
 >
-  <div class="container">
-    <div class="toolbar">
-      <div class="filter-group" role="group" aria-label={dict.projects.filterLabel} data-filter-bar>
-        <button
-          type="button"
-          class="filter-btn mono"
-          data-lang-filter="ALL"
-          aria-pressed="true"
-        >
-          <span>{dict.projects.filterAll}</span>
-          <span class="filter-count">{initialData.projects.length}</span>
-        </button>
-        {
-          initialData.available_languages.map((lang) => (
-            <button
-              type="button"
-              class="filter-btn mono"
-              data-lang-filter={lang.name}
-              aria-pressed="false"
-            >
-              <LanguageIcon language={lang.icon_key} size={14} />
-              <span>{lang.name}</span>
-              <span class="filter-count">{lang.count}</span>
-            </button>
-          ))
-        }
-      </div>
-
-      <div class="toolbar-status">
-        <span class="status-tag" data-sync-status>
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-sync-text>{dict.projects.statusSyncing}</span>
-        </span>
-      </div>
-    </div>
-
-    <p class="visually-hidden" aria-live="polite" data-filter-announcement></p>
-
-    <div class="projects-grid" data-projects-grid>
+  <div class="toolbar">
+    <div
+      class={UI_CLASSES.filterGroup}
+      role="group"
+      aria-label={dict.projects.filterLabel}
+      data-filter-bar
+    >
+      <FilterButton
+        value="ALL"
+        label={dict.projects.filterAll}
+        count={initialData.projects.length}
+        active
+      />
       {
-        newestFirst(initialData.projects).map((project) => (
-          <ProjectCard
-            project={project}
-            dict={dict}
+        alphabeticalLanguages(initialData.available_languages, dict.locale).map((lang) => (
+          <FilterButton
+            value={lang.name}
+            label={lang.name}
+            count={lang.count}
+            iconKey={lang.icon_key}
           />
         ))
       }
     </div>
+
+    <div class="toolbar-status">
+      <StatusTag data-sync-status>
+        <span data-sync-text>{dict.projects.statusSyncing}</span>
+      </StatusTag>
+    </div>
   </div>
-</section>
+
+  <p class="visually-hidden" aria-live="polite" data-filter-announcement></p>
+
+  <div class="projects-grid" data-projects-grid>
+    {
+      newestFirst(initialData.projects).map((project) => (
+        <ProjectCard project={project} dict={dict} />
+      ))
+    }
+  </div>
+</Section>
 
 <script>
   import { initProjectsBrowser } from '../lib/projects-client';
@@ -88,48 +80,8 @@ const initialData = FALLBACK_PROJECTS;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    margin-block-end: 3rem;
-  }
-
-  .filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  :global(.filter-btn) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-block-size: 2.75rem;
-    padding: 0.4rem 0.75rem;
-    font-size: var(--text-mono-xs);
-    border: 1px solid var(--rule);
-    background-color: var(--bg-paper);
-    color: var(--ink-secondary);
-    transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
-  }
-
-  :global(.filter-btn:hover) {
-    border-color: var(--ink-primary);
-    color: var(--ink-primary);
-    background-color: var(--bg-surface);
-  }
-
-  :global(.filter-btn[aria-pressed='true']) {
-    border-color: var(--ink-primary);
-    background-color: var(--ink-primary);
-    color: var(--ink-on-dark);
-  }
-
-  :global(.filter-btn[aria-pressed='true'] svg) {
-    color: var(--ink-on-dark) !important;
-  }
-
-  :global(.filter-count) {
-    padding-inline-start: 0.2rem;
-    opacity: 0.72;
+    gap: var(--space-4);
+    margin-block-end: var(--space-12);
   }
 
   .toolbar-status {
@@ -139,7 +91,7 @@ const initialData = FALLBACK_PROJECTS;
   .projects-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: clamp(2rem, 3vw, 2.5rem);
+    gap: clamp(var(--space-8), 3vw, var(--space-10));
   }
 
   @media (min-width: 48rem) {

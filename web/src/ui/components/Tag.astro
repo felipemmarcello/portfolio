@@ -1,0 +1,13 @@
+---
+interface Props {
+  as?: 'span' | 'li';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { as: Element = 'span', class: className, ...rest } = Astro.props;
+---
+
+<Element class:list={['ui-tag', className]} {...rest}>
+  <slot />
+</Element>

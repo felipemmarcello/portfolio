@@ -1,6 +1,7 @@
 ---
-import ProjectsBrowser from './ProjectsBrowser.astro';
+import { PageIntro } from '@ui';
 import type { SiteDictionary } from '../i18n/types';
+import ProjectsBrowser from './ProjectsBrowser.astro';
 
 interface Props {
   dict: SiteDictionary;
@@ -9,16 +10,10 @@ interface Props {
 const { dict } = Astro.props;
 ---
 
-{dict.locale === 'en' ? (
-  <section class="page-intro">
-    <div class="container">
-      <span class="section-kicker">{dict.projects.kicker}</span>
-      <h1>{dict.projects.title}</h1>
-      <p class="page-intro-lead">{dict.projects.lead}</p>
-    </div>
-  </section>
-) : (
-  <h1 class="visually-hidden">{dict.projects.title}</h1>
-)}
+<PageIntro
+  title={dict.projects.title}
+  lead={dict.projects.lead}
+  hiddenTitle={dict.locale !== 'en'}
+/>
 
 <ProjectsBrowser dict={dict} />

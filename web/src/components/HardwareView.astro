@@ -1,6 +1,7 @@
 ---
-import HardwareSpec from './HardwareSpec.astro';
+import { Card, ContactActions, PageIntro, Section, StatusTag } from '@ui';
 import type { SiteDictionary } from '../i18n/types';
+import HardwareSpec from './HardwareSpec.astro';
 
 interface Props {
   dict: SiteDictionary;
@@ -9,169 +10,99 @@ interface Props {
 const { dict } = Astro.props;
 ---
 
-<section class="page-intro">
-  <div class="container">
-    <div class="hw-intro-top">
-      <span class="section-kicker">{dict.hardware.kicker}</span>
-      <span class="status-tag status-tag--ok">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{dict.hardware.serviceAreaBadge}</span>
-      </span>
+<PageIntro title={dict.hardware.title} lead={dict.hardware.lead}>
+  <StatusTag slot="top" variant="ok">
+    <span>{dict.hardware.serviceAreaBadge}</span>
+  </StatusTag>
+</PageIntro>
+
+<Section>
+  <HardwareSpec dict={dict} compact={false} />
+</Section>
+
+<Section title={dict.hardware.processTitle}>
+  <ol class="process-grid">
+    {
+      dict.hardware.processSteps.map((item) => (
+        <Card as="li" surface="subtle" padding="compact" class="process-step">
+          <span class="step-num ui-num--mono">{item.step}</span>
+          <h3 class="step-title">{item.title}</h3>
+          <p class="step-detail">{item.detail}</p>
+        </Card>
+      ))
+    }
+  </ol>
+</Section>
+
+<Section data-contact-scope>
+  <Card as="div" surface="subtle" strongBorder padding="spacious" class="hw-cta-box">
+    <div class="hw-cta-copy">
+      <h2 class="ui-section-title">{dict.hardware.ctaTitle}</h2>
+      <p>{dict.hardware.ctaLead}</p>
     </div>
-    <h1>{dict.hardware.title}</h1>
-    <p class="page-intro-lead">{dict.hardware.lead}</p>
-  </div>
-</section>
-
-<section class="section-block">
-  <div class="container">
-    <HardwareSpec dict={dict} compact={false} />
-  </div>
-</section>
-
-<section class="section-block">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-kicker">{dict.hardware.processKicker}</span>
-      <h2 class="section-title">{dict.hardware.processTitle}</h2>
-    </div>
-
-    <ol class="process-grid">
-      {
-        dict.hardware.processSteps.map((item) => (
-          <li class="process-step">
-            <span class="step-num mono">{item.step}</span>
-            <h3 class="step-title">{item.title}</h3>
-            <p class="step-detail">{item.detail}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-</section>
-
-<section class="section-block" data-contact-scope>
-  <div class="container">
-    <div class="hw-cta-box">
-      <div class="hw-cta-copy">
-        <h2>{dict.hardware.ctaTitle}</h2>
-        <p>{dict.hardware.ctaLead}</p>
-      </div>
-      <div class="hw-cta-buttons">
-        <button
-          type="button"
-          class="btn btn-accent"
-          data-contact-action="whatsapp"
-          data-prefill={dict.hardware.whatsappPrefill}
-          data-msg-loading={dict.contact.loadingFeedback}
-          data-msg-unavailable={dict.contact.unavailableFeedback}
-        >
-          <span>{dict.hardware.whatsappButton}</span>
-          <span aria-hidden="true">↗</span>
-        </button>
-        <button
-          type="button"
-          class="btn btn-secondary"
-          data-contact-action="email"
-          data-subject={dict.hardware.emailSubject}
-          data-msg-loading={dict.contact.loadingFeedback}
-          data-msg-unavailable={dict.contact.unavailableFeedback}
-        >
-          <span>{dict.hardware.emailButton}</span>
-        </button>
-        <button
-          type="button"
-          class="btn btn-ghost"
-          data-contact-action="copy-email"
-          data-msg-copied={dict.contact.copiedFeedback}
-          data-msg-loading={dict.contact.loadingFeedback}
-          data-msg-unavailable={dict.contact.unavailableFeedback}
-        >
-          <span>{dict.hardware.copyEmailButton}</span>
-        </button>
-      </div>
-      <p class="hw-contact-status mono" aria-live="polite" data-contact-status></p>
-    </div>
-  </div>
-</section>
+    <ContactActions
+      whatsappLabel={dict.hardware.whatsappButton}
+      whatsappPrefill={dict.hardware.whatsappPrefill}
+      whatsappVariant="accent"
+      emailLabel={dict.hardware.emailButton}
+      emailSubject={dict.hardware.emailSubject}
+      emailVariant="secondary"
+      copyEmailLabel={dict.hardware.copyEmailButton}
+      copyEmailVariant="ghost"
+      copiedFeedback={dict.contact.copiedFeedback}
+      loadingFeedback={dict.contact.loadingFeedback}
+      unavailableFeedback={dict.contact.unavailableFeedback}
+      size="md"
+      monoStatus
+    />
+  </Card>
+</Section>
 
 <style>
-  .hw-intro-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
   .process-grid {
     list-style: none;
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--space-4);
   }
 
   .process-step {
     display: grid;
     align-content: start;
-    gap: 0.5rem;
-    padding: 1.25rem;
-    border: 1px solid var(--rule);
-    background-color: var(--bg-surface);
+    gap: var(--space-2);
   }
 
   .step-num {
     font-size: var(--text-mono-xs);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     color: var(--accent);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-mono-wide);
   }
 
   .step-title {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
   }
 
   .step-detail {
-    font-size: 0.92rem;
+    font-size: var(--text-body-sm);
     color: var(--ink-secondary);
   }
 
   .hw-cta-box {
     display: grid;
-    gap: 1.25rem;
-    padding: clamp(1.35rem, 3vw, 2.25rem);
-    border: 1px solid var(--rule-strong);
-    background-color: var(--bg-surface);
+    gap: var(--space-5);
   }
 
   .hw-cta-copy {
     display: grid;
-    gap: 0.5rem;
-  }
-
-  .hw-cta-copy h2 {
-    font-size: var(--text-h2);
-    font-weight: 600;
-    line-height: 1.2;
+    gap: var(--space-2);
   }
 
   .hw-cta-copy p {
     color: var(--ink-secondary);
     max-inline-size: 58ch;
-  }
-
-  .hw-cta-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  .hw-contact-status {
-    min-block-size: 1.25rem;
-    font-size: var(--text-mono-xs);
-    color: var(--status-ok);
   }
 
   @media (min-width: 44rem) {

@@ -1,5 +1,5 @@
 ---
-import LanguageIcon from './LanguageIcon.astro';
+import { Card, LanguageIcon } from '@ui';
 import type { SiteDictionary } from '../i18n/types';
 
 interface Props {
@@ -12,7 +12,7 @@ const { dict } = Astro.props;
 <div class="skills-grid">
   {
     dict.experience.skillGroups.map((group) => (
-      <section class="skill-col">
+      <Card as="section" surface="paper" padding="compact" class="skill-col">
         <div class="skill-head">
           <h3 class="skill-title">{group.title}</h3>
         </div>
@@ -30,7 +30,7 @@ const { dict } = Astro.props;
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
     ))
   }
 </div>
@@ -39,14 +39,7 @@ const { dict } = Astro.props;
   .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .skill-col {
-    padding: 1.35rem;
-    border: 1px solid var(--rule);
-    border-radius: 1rem;
-    background-color: var(--bg-paper);
+    gap: var(--space-5);
   }
 
   .skill-head {
@@ -54,13 +47,12 @@ const { dict } = Astro.props;
     gap: 0.35rem;
     padding-block-end: 0.85rem;
     margin-block-end: 0.9rem;
-    border-block-end: 1px solid var(--rule);
+    border-block-end: var(--border-default);
   }
 
-
   .skill-title {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
   }
 
   .skill-items {
@@ -74,14 +66,14 @@ const { dict } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    font-size: 0.92rem;
+    font-size: var(--text-body-sm);
     color: var(--ink-primary);
   }
 
   .skill-bullet {
     inline-size: 15px;
     text-align: center;
-    color: var(--ink-muted);
+    color: var(--secondary);
     flex-shrink: 0;
   }
 

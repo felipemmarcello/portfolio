@@ -1,0 +1,97 @@
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: var(--leading-body);
+  }
+
+  body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Layout Container */
+  .container {
+    inline-size: min(100% - (var(--gutter) * 2), var(--container-max));
+    margin-inline: auto;
+  }
+
+  /* Accessible Visually Hidden Utility */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Skip Link */
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: var(--gutter);
+    z-index: 1000;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--ink-primary);
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-decoration: none;
+    border: var(--border-width) solid var(--ink-primary);
+    border-radius: var(--radius-control);
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-3);
+  }
+
+  /* Typography & Numeric Utilities */
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-num--mono {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* High Contrast / Forced Colors Support */
+  @media (forced-colors: active) {
+    .ui-btn,
+    .ui-status-tag,
+    .ui-tag,
+    .ui-card {
+      border: 1px solid ButtonText;
+    }
+  }
+}

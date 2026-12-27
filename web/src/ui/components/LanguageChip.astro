@@ -1,0 +1,26 @@
+---
+import { UI_CLASSES } from '../contracts';
+import LanguageIcon from './LanguageIcon.astro';
+
+interface Props {
+  name: string;
+  iconKey: string;
+  percentage: number;
+  dateLocale: string;
+  iconSize?: number;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { name, iconKey, percentage, dateLocale, iconSize = 20, class: className, ...rest } = Astro.props;
+const formattedPercentage = percentage.toLocaleString(dateLocale, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+---
+
+<li class:list={[UI_CLASSES.langChip, className]} title={name} {...rest}>
+  <LanguageIcon language={iconKey} size={iconSize} />
+  <span class="lang-name">{name}</span>
+  <span class={UI_CLASSES.langChipPct}>{formattedPercentage}%</span>
+</li>

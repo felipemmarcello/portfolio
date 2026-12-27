@@ -1,6 +1,6 @@
 ---
+import { ActionLink, LanguageChip, UI_CLASSES } from '@ui';
 import { projectPresentation } from '../data/project-summaries';
-import LanguageIcon from './LanguageIcon.astro';
 import type { ProjectItem, SiteDictionary } from '../i18n/types';
 
 interface Props {
@@ -23,11 +23,15 @@ function formatDate(iso: string, dateLocale: string): string {
 const formattedDate = formatDate(project.updated_at, dict.dateLocale);
 ---
 
-<article class="project-card" data-project-card={project.name} data-languages={project.languages.map((l) => l.name).join(',')}>
-  <div class="project-content">
-    <img class="project-art" src={card.image} alt="" width="180" height="180" />
-    <div class="project-copy">
-      <h3 class="project-name">
+<article
+  class={UI_CLASSES.projectCard}
+  data-project-card={project.name}
+  data-languages={project.languages.map((l) => l.name).join(',')}
+>
+  <div class={UI_CLASSES.projectContent}>
+    <img class={UI_CLASSES.projectArt} src={card.image} alt="" width="180" height="180" />
+    <div class={UI_CLASSES.projectCopy}>
+      <h3 class={UI_CLASSES.projectName}>
         <a
           href={project.html_url}
           target="_blank"
@@ -38,17 +42,18 @@ const formattedDate = formatDate(project.updated_at, dict.dateLocale);
         </a>
       </h3>
 
-      <p class="project-summary">{card.summary}</p>
+      <p class={UI_CLASSES.projectSummary}>{card.summary}</p>
       {
         project.languages.length > 0 && (
-          <div class="project-langs">
-            <ul class="lang-chip-list">
+          <div class={UI_CLASSES.projectLangs}>
+            <ul class={UI_CLASSES.langChipList}>
               {project.languages.map((lang) => (
-                <li class="lang-chip" title={lang.name}>
-                  <LanguageIcon language={lang.icon_key} size={22} />
-                  <span class="lang-name">{lang.name}</span>
-                  <span class="lang-chip-pct">{lang.percentage.toLocaleString(dict.dateLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
-                </li>
+                <LanguageChip
+                  name={lang.name}
+                  iconKey={lang.icon_key}
+                  percentage={lang.percentage}
+                  dateLocale={dict.dateLocale}
+                />
               ))}
             </ul>
           </div>
@@ -57,33 +62,30 @@ const formattedDate = formatDate(project.updated_at, dict.dateLocale);
     </div>
   </div>
 
-  <div class="project-actions">
-    <a
+  <div class={UI_CLASSES.projectActions}>
+    <ActionLink
       href={project.html_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-action project-github"
+      variant="github"
+      arrow="up-right"
+      external
       aria-label={`${dict.projects.openRepo}: ${card.title}`}
     >
       <span>GitHub</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+    </ActionLink>
     {
       project.homepage && (
-        <a
+        <ActionLink
           href={project.homepage}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-action"
+          arrow="up-right"
+          external
           aria-label={`${dict.projects.openDemo}: ${card.title}`}
         >
           <span>{dict.projects.openDemo}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        </ActionLink>
       )
     }
-    <div class="project-meta mono">
-      <span class="visually-hidden">{dict.projects.updatedLabel}: </span>{formattedDate}
+    <div class={UI_CLASSES.projectMeta}>
+      <span class={UI_CLASSES.visuallyHidden}>{dict.projects.updatedLabel}: </span>{formattedDate}
       {project.stars > 0 && <span> · ★ {project.stars}</span>}
     </div>
   </div>
