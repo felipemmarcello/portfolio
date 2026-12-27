@@ -59,9 +59,6 @@ const primary = slices[0];
           data-lang-key={primary.iconKey}
           aria-hidden="true"
         >
-          <span class={UI_CLASSES.langChartCenterIcon} data-chart-center-icon>
-            <LanguageIcon language={primary.iconKey} size={22} />
-          </span>
           <span class={UI_CLASSES.langChartCenterValue} data-chart-center-value>
             {primary.label}
           </span>
@@ -86,7 +83,7 @@ const primary = slices[0];
             data-active="false"
           >
             <span class={UI_CLASSES.langChartItemHead}>
-              <LanguageIcon language={slice.iconKey} size={20} />
+              <LanguageIcon language={slice.iconKey} size={18} />
               <span class={UI_CLASSES.langChartItemName}>{slice.name}</span>
               <span class={UI_CLASSES.langChartItemPct}>{slice.label}</span>
             </span>

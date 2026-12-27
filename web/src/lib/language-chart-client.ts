@@ -25,13 +25,9 @@ function renderCenter(chart: HTMLElement, slice: SliceMeta | undefined): void {
   if (!center || !slice) return;
 
   center.dataset.langKey = slice.iconKey;
-  const iconSlot = center.querySelector<HTMLElement>('[data-chart-center-icon]');
   const valueSlot = center.querySelector<HTMLElement>('[data-chart-center-value]');
   const labelSlot = center.querySelector<HTMLElement>('[data-chart-center-label]');
 
-  if (iconSlot) {
-    iconSlot.replaceChildren(createLanguageIconElement(slice.iconKey, 22));
-  }
   if (valueSlot) {
     valueSlot.textContent = slice.label;
   }
@@ -75,7 +71,7 @@ function rebuildChartDom(chart: HTMLElement, slices: LanguageSlice[]): void {
 
     const head = document.createElement('span');
     head.className = UI_CLASSES.langChartItemHead;
-    head.appendChild(createLanguageIconElement(slice.iconKey, 20));
+    head.appendChild(createLanguageIconElement(slice.iconKey, 18));
 
     const nameSpan = document.createElement('span');
     nameSpan.className = UI_CLASSES.langChartItemName;

@@ -159,6 +159,10 @@
   /* ==========================================================================
      4. BUTTONS (Strictly Standardized Sizes: sm | md | lg | icon)
      ========================================================================== */
+  .ui-btn[hidden] {
+    display: none;
+  }
+
   .ui-btn {
     display: inline-flex;
     align-items: center;
@@ -560,7 +564,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    padding: var(--space-4);
+    padding: var(--space-3) var(--space-2);
   }
 
   .ui-project-card__content {
@@ -653,8 +657,8 @@
 
   .ui-gallery__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
     list-style: none;
     padding: 0;
     margin: 0;
@@ -684,21 +688,30 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
   }
 
-  @container gallery (inline-size >= 28rem) {
+  @container gallery (inline-size >= 24rem) {
     .ui-gallery__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ui-gallery__grid[data-gallery-cols="3"] {
+      max-inline-size: var(--project-gallery-max);
     }
   }
 
-  @container gallery (inline-size >= 46rem) {
-    .ui-gallery__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-5);
+  @container gallery (inline-size >= 38rem) {
+    .ui-gallery__grid[data-gallery-cols="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @container gallery (inline-size >= 42rem) {
+    .ui-gallery__grid[data-gallery-cols="5"] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
@@ -863,8 +876,9 @@
   .ui-language-chart__body {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-5);
+    gap: var(--space-4);
     align-items: center;
+    max-inline-size: 14rem;
   }
 
   .ui-language-chart [data-lang-key] { --slice: var(--lang-code); }
@@ -890,7 +904,7 @@
     display: grid;
     place-items: center;
     justify-self: center;
-    inline-size: min(100%, var(--chart-size));
+    inline-size: min(100%, 9.75rem);
     aspect-ratio: 1;
   }
 
@@ -940,16 +954,10 @@
     pointer-events: none;
   }
 
-  .ui-language-chart__center-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-block-end: 0.1rem;
-  }
-
   .ui-language-chart__center-value {
-    font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.125rem);
-    font-weight: var(--weight-semibold);
+    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.025em;
     line-height: 1.15;
     color: var(--ink-primary);
   }
@@ -960,18 +968,18 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--text-mono-xs);
-    font-weight: var(--weight-medium);
-    line-height: 1.2;
-    color: var(--ink-secondary);
+    font-weight: var(--weight-regular);
+    line-height: 1.25;
+    color: var(--ink-muted);
   }
 
   .ui-language-chart__legend {
     min-inline-size: 0;
-    inline-size: min(100%, 20rem);
-    justify-self: center;
+    inline-size: 100%;
+    justify-self: stretch;
     align-self: center;
     display: grid;
-    gap: 0.15rem;
+    gap: 0.1rem;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -979,10 +987,10 @@
 
   .ui-language-chart__item {
     inline-size: 100%;
-    min-block-size: 2rem;
+    min-block-size: 1.85rem;
     display: flex;
     align-items: center;
-    padding: 0.2rem 0;
+    padding: 0.15rem 0;
     border: 0;
     border-radius: var(--radius-control);
     background: transparent;
@@ -1041,24 +1049,8 @@
   .ui-language-chart__item-pct {
     font-size: var(--text-mono);
     font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
     color: var(--ink-secondary);
-  }
-
-  @container language-chart (inline-size >= 24rem) {
-    .ui-language-chart__body {
-      grid-template-columns: minmax(8.75rem, clamp(9rem, 36cqi, 11.25rem)) minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: center;
-    }
-
-    .ui-language-chart__stage {
-      inline-size: 100%;
-    }
-
-    .ui-language-chart__legend {
-      inline-size: 100%;
-      justify-self: stretch;
-    }
   }
 
   @media (forced-colors: active) {
@@ -1072,11 +1064,6 @@
       grid-template-columns: 1fr;
     }
 
-    .ui-language-chart__legend {
-      inline-size: 100%;
-      justify-self: stretch;
-    }
-
     .ui-language-chart__item[aria-pressed="true"] .ui-language-chart__item-name,
     .ui-language-chart__item[data-active="true"] .ui-language-chart__item-name {
       text-decoration: underline;
@@ -1084,13 +1071,13 @@
   }
 
   /* ==========================================================================
-     12. TECHNOLOGY LIST (Inline Brand Icons + Names)
+     12. TECHNOLOGY LIST (Compact Pills with Brand Icons + Names)
      ========================================================================== */
   .ui-tech-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3) var(--space-5);
+    gap: var(--space-2);
     list-style: none;
     padding: 0;
     margin: 0;
@@ -1099,7 +1086,11 @@
   .ui-tech-item {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-paper);
   }
 
   .ui-tech-item__icon {
@@ -1110,9 +1101,15 @@
   }
 
   .ui-tech-item__name {
-    font-size: var(--text-sm);
+    font-size: var(--text-mono-xs);
     font-weight: var(--weight-medium);
-    line-height: var(--leading-snug);
+    line-height: 1.2;
     color: var(--ink-primary);
+  }
+
+  @media (forced-colors: active) {
+    .ui-tech-item {
+      border: 1px solid CanvasText;
+    }
   }
 }

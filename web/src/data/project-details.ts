@@ -9,6 +9,7 @@ interface ProjectDetail {
   pt: ProjectDetailCopy;
   en: ProjectDetailCopy;
   technologies: string[];
+  siteUrl?: string;
 }
 
 const details: Record<string, ProjectDetail> = {
@@ -38,6 +39,7 @@ const details: Record<string, ProjectDetail> = {
       description: 'Visitors can explore Sall Studio’s architectural work through photos and project descriptions. The team uses a dashboard to organize images, preview projects before publishing and keep the portfolio up to date.',
     },
     technologies: ['Cloudflare', 'GitHub', 'React', 'Vite'],
+    siteUrl: 'https://arquitetura.sallstudio.workers.dev/',
   },
   projetoUPx: {
     pt: {

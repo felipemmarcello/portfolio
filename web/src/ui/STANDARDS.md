@@ -34,7 +34,7 @@ Os estilos com escopo de layout dentro de `web/src/components/*.astro` permanece
 - **Linguagens e Tecnologias:** `--lang-*` (cores predominantes dos ícones de linguagem, compartilhadas entre `LanguageIcon` e `LanguageChart`) e `--tech-*` (cores de marca de `TechnologyIcon` e `TechnologyList`).
 
 ### 2.2 Fontes, Letras e Números
-- **Famílias:** `--font-sans` (`IBM Plex Sans`), `--font-mono` (`IBM Plex Mono`), `--font-num` (`var(--font-mono)`).
+- **Famílias:** `--font-sans` (`Calibri`), `--font-mono` (`IBM Plex Mono`), `--font-num` (`Inter`, com `tabular-nums` para números e porcentagens).
 - **Escala tipográfica fluida** *(todas as razões `max / min <= 2.5x` para garantir WCAG 1.4.4 a 200% de zoom)*:
   - `--text-hero`: H1 principal da Home
   - `--text-h1`: H1 padrão de sub-abas (`PageIntro`)
@@ -63,7 +63,7 @@ Os estilos com escopo de layout dentro de `web/src/components/*.astro` permanece
 
 ### 2.4 Espaçamentos e Grid
 - Escala: `--space-1` (`0.25rem`) até `--space-12` (`3rem`).
-- Estruturais: `--container-max` (`72rem`), `--gutter`, `--section-gap`, `--header-height` (`5.25rem`), `--meta-col-min` (`14rem`), `--meta-col-max` (`19rem`).
+- Estruturais: `--container-max` (`77rem`), `--gutter`, `--section-gap`, `--header-height` (`5.25rem`), `--meta-col-min` (`14rem`), `--meta-col-max` (`19rem`).
 
 ---
 
@@ -132,13 +132,13 @@ import {
 | `Tag` | Pill mono para áreas de foco e marcadores técnicos |
 | `FilterButton` | Botão de filtro com `aria-pressed`, ícone opcional e contador tabular |
 | `LanguageIcon` | Ícone vetorial self-hosted de linguagens (zero CDN externa, cor `--lang-*`) |
-| `LanguageChart` | Gráfico de rosca interativo e responsivo (`@container`), com ícones de linguagem, destaque central sincronizado (hover, foco e clique/toque para fixar) e fatias coloridas pela cor predominante `--lang-*` de cada ícone. A legenda interativa permanece disponível em alto contraste. |
+| `LanguageChart` | Gráfico de rosca interativo em layout vertical (anel centralizado acima da legenda interativa em largura total), com destaque central sincronizado (hover, foco e clique/toque para fixar) e fatias coloridas pela cor predominante `--lang-*` de cada ícone. A legenda interativa permanece disponível em alto contraste. |
 | `LanguageChip` | Item de linguagem com `LanguageIcon`, nome e percentual tabular |
 | `TechnologyIcon` | Ícone vetorial self-hosted de frameworks, ferramentas e plataformas (zero CDN externa, cor `--tech-*`) |
-| `TechnologyList` | Lista flexível em ordem alfabética de tecnologias com `TechnologyIcon` e nome; quando recebe `project`, hidrata ao vivo via `topics` do GitHub (`/api/github/projects`) sem `innerHTML` |
+| `TechnologyList` | Lista em chips (`flex-wrap`) em ordem alfabética com `TechnologyIcon` e nome; quando recebe `project`, hidrata ao vivo via `topics` do GitHub (`/api/github/projects`) sem `innerHTML` |
 | `BulletList` | Lista padronizada com marcador `+` ou `—` em `--secondary` |
 | `MetaSplit` | Grid responsivo 2 colunas (metadados à esquerda + conteúdo à direita) |
-| `Icon` | Biblioteca centralizada de SVGs inline da interface (`brand`, `menu`, `pin`, `github`, `linkedin`, `mail`, `copy`) |
+| `Icon` | Biblioteca centralizada de SVGs inline da interface (`brand`, `menu`, `pin`, `github`, `linkedin`, `mail`, `copy`, `globe`, `document`, `image`) |
 
 ---
 
@@ -156,4 +156,4 @@ import {
 
 Na listagem, os cards ficam sem borda externa ou seta. A divisória acima da data e o foco de teclado permanecem visíveis.
 
-O card inteiro usa `<Card href interactive padding="none">` com `UI_CLASSES.projectCard`. Não aninhe outros links. A atualização de métricas preserva o link renderizado pelo Astro. O componente `Gallery` exibe as capturas diretamente em grade responsiva de até 3 colunas (`@container`), sem imagem fixa em destaque; clicar em qualquer miniatura abre um `<dialog closedby="any">` modal exibindo a imagem completa com navegação entre capturas, fechamento por clique fora/Esc/botão e contenção de rolagem.
+O card inteiro usa `<Card href interactive padding="none">` com `UI_CLASSES.projectCard`. Não aninhe outros links. A atualização de métricas preserva o link renderizado pelo Astro. Na página de detalhe de projeto, a coluna principal reúne **Sobre o Projeto** e **Galeria do Projeto** (grade responsiva de até 5 colunas via `@container` abrindo `<dialog closedby="any">` sem moldura branca), enquanto a coluna lateral **Ficha Técnica** exibe `LanguageChart` vertical e `TechnologyList` em chips.

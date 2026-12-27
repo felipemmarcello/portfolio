@@ -45,7 +45,6 @@ export const UI_CLASSES = {
   langChartTrack: 'ui-language-chart__track',
   langChartSlice: 'ui-language-chart__slice',
   langChartCenter: 'ui-language-chart__center',
-  langChartCenterIcon: 'ui-language-chart__center-icon',
   langChartCenterValue: 'ui-language-chart__center-value ui-num--mono',
   langChartCenterLabel: 'ui-language-chart__center-label',
   langChartLegend: 'ui-language-chart__legend',

@@ -18,7 +18,7 @@ function renderTechnologyList(list: HTMLUListElement, technologies: string[], lo
     const iconWrap = document.createElement('span');
     iconWrap.className = UI_CLASSES.techIconWrap;
     iconWrap.setAttribute('aria-hidden', 'true');
-    iconWrap.appendChild(createTechnologyIconElement(spec.key, 20));
+    iconWrap.appendChild(createTechnologyIconElement(spec.key, 16));
 
     const nameSpan = document.createElement('span');
     nameSpan.className = UI_CLASSES.techName;

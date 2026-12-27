@@ -30,4 +30,7 @@ export type IconName =
   | 'github'
   | 'linkedin'
   | 'mail'
-  | 'copy';
+  | 'copy'
+  | 'globe'
+  | 'document'
+  | 'image';

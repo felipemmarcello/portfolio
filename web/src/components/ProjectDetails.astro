@@ -1,8 +1,7 @@
 ---
-import { Button, Container, Gallery, LanguageChart, Section, TechnologyList } from '@ui';
+import { Button, Container, Gallery, Icon, LanguageChart, TechnologyList } from '@ui';
 import type { projectPaths } from '../data/project-details';
 import { projectPresentation, projectSlug } from '../data/project-summaries';
-import { getRoutePath } from '../i18n/routes';
 import type { SiteDictionary } from '../i18n/types';
 import DatasheetLayout from '../layouts/DatasheetLayout.astro';
 
@@ -12,6 +11,7 @@ const card = projectPresentation(project, dict.locale);
 const slug = projectSlug(project.name);
 const pt = dict.locale === 'pt-br';
 const copy = pt ? detail.pt : detail.en;
+const siteUrl = detail.siteUrl ?? project.homepage ?? null;
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/projects/*/*.{png,jpg,jpeg,webp,avif}', { eager: true },
 );
@@ -34,102 +34,203 @@ const gallery = Object.entries(images)
   title={card.title + ' — Felipe Moraes'}
   description={card.summary}
 >
-  <Container>
-    <header class="intro">
-      <Button href={getRoutePath(dict.locale, 'projects')} variant="ghost" size="sm">
-        <span aria-hidden="true">←</span> {dict.projects.title}
-      </Button>
-      <div class="heading">
-        <img src={card.image} alt="" width="144" height="144" />
-        <h1 class="ui-page-intro__title">{card.title}</h1>
+  <Container class="project-page">
+    <div class="project-layout">
+      <div class="project-main" data-wide-gallery={gallery.length >= 4 ? 'true' : undefined}>
+        <header class="project-header">
+          <div class="heading">
+            <img src={card.image} alt="" width="92" height="92" />
+            <h1>{card.title}</h1>
+          </div>
+
+          <div class="project-actions">
+            <Button
+              href={siteUrl ?? '#'}
+              variant="icon-plain"
+              size="sm"
+              external
+              hidden={!siteUrl}
+              data-project-site={project.name}
+            >
+              <Icon name="globe" size={16} />
+              <span>{pt ? 'Site' : 'Website'}</span>
+            </Button>
+            <Button href={project.html_url} variant="icon-plain" size="sm" external>
+              <Icon name="github" size={16} />
+              <span>GitHub</span>
+            </Button>
+          </div>
+        </header>
+
+        <section class="content-block">
+          <h2 class="block-heading">
+            <Icon name="document" size={18} />
+            <span>{pt ? 'Sobre o Projeto' : 'About the Project'}</span>
+          </h2>
+          <p class="description">{copy.description}</p>
+        </section>
+
+        {gallery.length > 0 && (
+          <section class="content-block">
+            <h2 class="block-heading">
+              <Icon name="image" size={18} />
+              <span>{pt ? 'Galeria do Projeto' : 'Project Gallery'}</span>
+            </h2>
+            <Gallery
+              images={gallery}
+              enlargeLabel={pt ? 'Ampliar imagem' : 'Enlarge image'}
+              closeLabel={dict.nav.closeMenu}
+              prevLabel={pt ? 'Imagem anterior' : 'Previous image'}
+              nextLabel={pt ? 'Próxima imagem' : 'Next image'}
+              dialogLabel={pt ? 'Galeria do Projeto' : 'Project Gallery'}
+            />
+          </section>
+        )}
       </div>
-    </header>
-    <div class="overview">
-      <section class="copy">
-        <h2 class="ui-section-title">{pt ? 'Sobre o projeto' : 'About the project'}</h2>
-        <p>{copy.description}</p>
-      </section>
-      <section class="copy">
-        <h2 class="ui-section-title">{pt ? 'Ficha Técnica' : 'Technical overview'}</h2>
-        <section class="group">
+
+      <aside class="project-aside">
+        <h2 class="aside-title">{pt ? 'Ficha Técnica' : 'Technical Overview'}</h2>
+
+        <section class="aside-group">
           <h3>{pt ? 'Linguagens' : 'Languages'}</h3>
           <LanguageChart project={project.name} languages={project.languages} locale={dict.dateLocale} />
         </section>
-        <section class="group">
+
+        <section class="aside-group">
           <h3>{pt ? 'Tecnologias' : 'Technologies'}</h3>
           <TechnologyList project={project.name} items={detail.technologies} locale={dict.dateLocale} />
         </section>
-      </section>
+      </aside>
     </div>
   </Container>
-  {gallery.length > 0 && (
-    <Section compact title={pt ? 'Galeria do projeto' : 'Project gallery'}>
-      <Gallery
-        images={gallery}
-        enlargeLabel={pt ? 'Ampliar imagem' : 'Enlarge image'}
-        closeLabel={dict.nav.closeMenu}
-        prevLabel={pt ? 'Imagem anterior' : 'Previous image'}
-        nextLabel={pt ? 'Próxima imagem' : 'Next image'}
-        dialogLabel={pt ? 'Galeria do projeto' : 'Project gallery'}
-      />
-    </Section>
-  )}
 </DatasheetLayout>
 
+<script>
+  import { initProjectSiteLinks } from '../lib/project-site-client';
+  initProjectSiteLinks();
+</script>
+
 <style>
-  .intro {
-    padding-block-start: var(--space-8);
+  .project-page {
+    padding-block: var(--space-8) var(--space-12);
   }
+
+  .project-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .project-main {
+    display: grid;
+    gap: var(--space-8);
+    min-inline-size: 0;
+  }
+
+  .project-header {
+    display: grid;
+    gap: var(--space-4);
+  }
+
   .heading {
     display: flex;
     align-items: center;
-    gap: clamp(var(--space-4), 3vw, var(--space-8));
-    margin-block-start: var(--space-6);
+    gap: clamp(var(--space-4), 2vw, var(--space-5));
+    min-inline-size: 0;
   }
+
   .heading img {
-    width: clamp(5rem, 14vw, 9rem);
-    height: auto;
+    inline-size: clamp(4.25rem, 9vw, 5.75rem);
+    block-size: auto;
+    flex-shrink: 0;
     border-radius: var(--radius-media);
   }
+
   .heading h1 {
+    font-size: var(--text-h2);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+    color: var(--ink-primary);
     overflow-wrap: anywhere;
   }
-  .overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: var(--space-12);
-    align-items: start;
-    padding-block: var(--space-10) var(--space-12);
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-inline-start: calc(var(--btn-px-sm) * -1);
   }
-  .copy {
-    display: grid;
-    gap: var(--space-4);
-    min-inline-size: 0;
-  }
-  .copy h2 {
-    font-size: var(--text-h3-lg);
-  }
-  .copy p {
-    color: var(--ink-secondary);
-  }
-  .group {
+
+  .content-block {
     display: grid;
     gap: var(--space-3);
-    margin-block-start: var(--space-2);
     min-inline-size: 0;
   }
-  .group h3 {
-    font-size: var(--text-body);
+
+  .block-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-h3);
     font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    color: var(--ink-primary);
   }
-  @media (max-width: 54rem) {
-    .overview {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-      padding-block-start: var(--space-8);
+
+  .description {
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body);
+    color: var(--ink-secondary);
+    max-inline-size: var(--project-gallery-max);
+  }
+
+  .project-main[data-wide-gallery="true"] .description {
+    max-inline-size: none;
+  }
+
+  .project-aside {
+    display: grid;
+    gap: var(--space-8);
+    min-inline-size: 0;
+  }
+
+  .aside-title {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    color: var(--ink-primary);
+  }
+
+  .aside-group {
+    display: grid;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+
+  .aside-title + .aside-group {
+    margin-block-start: calc(var(--space-6) * -1);
+  }
+
+  .aside-group h3 {
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--ink-primary);
+  }
+
+  @media (min-width: 56rem) {
+    .project-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 20.5rem);
+      gap: clamp(var(--space-8), 4.5vw, var(--space-12));
     }
   }
+
   @media (max-width: 24rem) {
-    .heading { flex-direction: column; align-items: start; }
+    .heading {
+      flex-direction: column;
+      align-items: start;
+    }
   }
 </style>

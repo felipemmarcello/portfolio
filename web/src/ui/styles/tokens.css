@@ -88,9 +88,9 @@
        2. TYPOGRAPHY — Families, Fluid Scale (WCAG 1.4.4 max <= 2.5x min),
           Weights, Line Heights, Tracking & Tabular Numbers
        ======================================================================== */
-    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: Calibri, "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --font-num: var(--font-mono);
+    --font-num: "Inter", var(--font-sans);
 
     --text-hero: clamp(2.5rem, 6.65vw, 5.55rem);
     --text-h1: clamp(2.4rem, 1.25rem + 3vw, 4.5rem);
@@ -178,12 +178,13 @@
     --space-10: 2.5rem;
     --space-12: 3rem;
 
-    --container-max: 72rem;
-    --gutter: clamp(1rem, 5vw, 5rem);
+    --container-max: 77rem;
+    --gutter: clamp(1rem, 4.25vw, 4.25rem);
     --section-gap: clamp(3rem, 6vw, 5rem);
     --header-height: 5.25rem;
     --meta-col-min: 14rem;
     --meta-col-max: 19rem;
+    --project-gallery-max: 46rem;
 
     /* ========================================================================
        6. MOTION & FOCUS
