@@ -1,5 +1,5 @@
 ---
-import { ActionLink, LanguageChip, UI_CLASSES } from '@ui';
+import { Card, LanguageChip, UI_CLASSES } from '@ui';
 import { projectPresentation } from '../data/project-summaries';
 import type { ProjectItem, SiteDictionary } from '../i18n/types';
 
@@ -23,7 +23,11 @@ function formatDate(iso: string, dateLocale: string): string {
 const formattedDate = formatDate(project.updated_at, dict.dateLocale);
 ---
 
-<article
+<Card
+  href={card.href}
+  interactive
+  padding="none"
+  aria-label={card.title}
   class={UI_CLASSES.projectCard}
   data-project-card={project.name}
   data-languages={project.languages.map((l) => l.name).join(',')}
@@ -32,61 +36,27 @@ const formattedDate = formatDate(project.updated_at, dict.dateLocale);
     <img class={UI_CLASSES.projectArt} src={card.image} alt="" width="180" height="180" />
     <div class={UI_CLASSES.projectCopy}>
       <h3 class={UI_CLASSES.projectName}>
-        <a
-          href={project.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${card.title} — ${dict.projects.openRepo}`}
-        >
-          {card.title}
-        </a>
+        {card.title}
       </h3>
 
       <p class={UI_CLASSES.projectSummary}>{card.summary}</p>
-      {
-        project.languages.length > 0 && (
-          <div class={UI_CLASSES.projectLangs}>
-            <ul class={UI_CLASSES.langChipList}>
-              {project.languages.map((lang) => (
-                <LanguageChip
-                  name={lang.name}
-                  iconKey={lang.icon_key}
-                  percentage={lang.percentage}
-                  dateLocale={dict.dateLocale}
-                />
-              ))}
-            </ul>
-          </div>
-        )
-      }
+      <div class={UI_CLASSES.projectLangs}>
+        <ul data-project-languages class={UI_CLASSES.langChipList}>
+          {project.languages.map((lang) => (
+            <LanguageChip
+              name={lang.name}
+              iconKey={lang.icon_key}
+              percentage={lang.percentage}
+              dateLocale={dict.dateLocale}
+            />
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 
-  <div class={UI_CLASSES.projectActions}>
-    <ActionLink
-      href={project.html_url}
-      variant="github"
-      arrow="up-right"
-      external
-      aria-label={`${dict.projects.openRepo}: ${card.title}`}
-    >
-      <span>GitHub</span>
-    </ActionLink>
-    {
-      project.homepage && (
-        <ActionLink
-          href={project.homepage}
-          arrow="up-right"
-          external
-          aria-label={`${dict.projects.openDemo}: ${card.title}`}
-        >
-          <span>{dict.projects.openDemo}</span>
-        </ActionLink>
-      )
-    }
-    <div class={UI_CLASSES.projectMeta}>
-      <span class={UI_CLASSES.visuallyHidden}>{dict.projects.updatedLabel}: </span>{formattedDate}
-      {project.stars > 0 && <span> · ★ {project.stars}</span>}
-    </div>
+  <div data-project-meta class={UI_CLASSES.projectMeta}>
+    <span class={UI_CLASSES.visuallyHidden}>{dict.projects.updatedLabel}: </span>{formattedDate}
+    {project.stars > 0 && <span> · ★ {project.stars}</span>}
   </div>
-</article>
+</Card>

@@ -31,6 +31,7 @@ Os estilos com escopo de layout dentro de `web/src/components/*.astro` permanece
 - **Status:** `--status-ok`, `--status-ok-bg`.
 - **Tons Semânticos (Contato):** `--tone-code` / `--tint-code`, `--tone-hardware` / `--tint-hardware`.
 - **Fundos de Arte (Projetos compactos):** `--tint-project-default`, `--tint-project-studio`, `--tint-project-portfolio`, `--tint-project-education`, `--tint-project-irrigation`.
+- **Linguagens e Tecnologias:** `--lang-*` (cores predominantes dos ícones de linguagem, compartilhadas entre `LanguageIcon` e `LanguageChart`) e `--tech-*` (cores de marca de `TechnologyIcon` e `TechnologyList`).
 
 ### 2.2 Fontes, Letras e Números
 - **Famílias:** `--font-sans` (`IBM Plex Sans`), `--font-mono` (`IBM Plex Mono`), `--font-num` (`var(--font-mono)`).
@@ -56,6 +57,7 @@ Os estilos com escopo de layout dentro de `web/src/components/*.astro` permanece
 - **Raios:**
   - `--radius-pill`: `0.5rem` (status tags, pills/tags, filtros)
   - `--radius-control`: `0.5625rem` / `9px` (botões, dialogs, controles)
+  - `--radius-gallery`: `0.375rem` (fotos e capturas da galeria de projetos)
   - `--radius-media`: `0.75rem` (miniaturas e artes de projetos)
   - `--radius-card`: `1rem` (todos os cards do site)
 
@@ -102,6 +104,7 @@ import {
   Container,
   FilterButton,
   Icon,
+  LanguageChart,
   LanguageChip,
   LanguageIcon,
   MetaSplit,
@@ -109,6 +112,8 @@ import {
   Section,
   StatusTag,
   Tag,
+  TechnologyIcon,
+  TechnologyList,
   THEME_COLOR,
   UI_CLASSES,
 } from '@ui';
@@ -126,8 +131,11 @@ import {
 | `StatusTag` | Indicador de status estático com ponto de cor (`default` / `ok`) |
 | `Tag` | Pill mono para áreas de foco e marcadores técnicos |
 | `FilterButton` | Botão de filtro com `aria-pressed`, ícone opcional e contador tabular |
-| `LanguageIcon` | Ícone vetorial self-hosted de linguagens (zero CDN externa) |
+| `LanguageIcon` | Ícone vetorial self-hosted de linguagens (zero CDN externa, cor `--lang-*`) |
+| `LanguageChart` | Gráfico de rosca interativo e responsivo (`@container`), com ícones de linguagem, destaque central sincronizado (hover, foco e clique/toque para fixar) e fatias coloridas pela cor predominante `--lang-*` de cada ícone. A legenda interativa permanece disponível em alto contraste. |
 | `LanguageChip` | Item de linguagem com `LanguageIcon`, nome e percentual tabular |
+| `TechnologyIcon` | Ícone vetorial self-hosted de frameworks, ferramentas e plataformas (zero CDN externa, cor `--tech-*`) |
+| `TechnologyList` | Lista flexível em ordem alfabética de tecnologias com `TechnologyIcon` e nome; quando recebe `project`, hidrata ao vivo via `topics` do GitHub (`/api/github/projects`) sem `innerHTML` |
 | `BulletList` | Lista padronizada com marcador `+` ou `—` em `--secondary` |
 | `MetaSplit` | Grid responsivo 2 colunas (metadados à esquerda + conteúdo à direita) |
 | `Icon` | Biblioteca centralizada de SVGs inline da interface (`brand`, `menu`, `pin`, `github`, `linkedin`, `mail`, `copy`) |
@@ -143,3 +151,9 @@ import {
   - Ícones decorativos com `aria-hidden="true"` e `focusable="false"`; controles apenas com ícone com `aria-label` descritivo.
   - Suporte completo a `prefers-reduced-motion: reduce` e `forced-colors: active`.
   - Não existe componente de footer neste projeto.
+
+### Projetos
+
+Na listagem, os cards ficam sem borda externa ou seta. A divisória acima da data e o foco de teclado permanecem visíveis.
+
+O card inteiro usa `<Card href interactive padding="none">` com `UI_CLASSES.projectCard`. Não aninhe outros links. A atualização de métricas preserva o link renderizado pelo Astro. O componente `Gallery` exibe as capturas diretamente em grade responsiva de até 3 colunas (`@container`), sem imagem fixa em destaque; clicar em qualquer miniatura abre um `<dialog closedby="any">` modal exibindo a imagem completa com navegação entre capturas, fechamento por clique fora/Esc/botão e contenção de rolagem.

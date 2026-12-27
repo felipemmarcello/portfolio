@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import { UI_CLASSES } from '../contracts';
+import Button from './Button.astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  enlargeLabel: string;
+  closeLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  dialogLabel?: string;
+}
+
+const {
+  images,
+  enlargeLabel,
+  closeLabel = 'Fechar',
+  prevLabel = 'Imagem anterior',
+  nextLabel = 'Próxima imagem',
+  dialogLabel = 'Visualização da imagem',
+} = Astro.props;
+const first = images[0];
+---
+
+<div class={UI_CLASSES.gallery} data-gallery>
+  <ul class={UI_CLASSES.galleryGrid} role="list">
+    {images.map(({ src, alt }, index) => (
+      <li>
+        <button
+          type="button"
+          class={UI_CLASSES.galleryTrigger}
+          data-gallery-trigger
+          data-index={index}
+          data-full-src={src.src}
+          data-full-alt={alt}
+          data-full-width={src.width}
+          data-full-height={src.height}
+          aria-label={`${enlargeLabel} — ${alt}`}
+        >
+          <Image src={src} alt={alt} width={640} />
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  {first && (
+    <dialog
+      class={UI_CLASSES.galleryDialog}
+      closedby="any"
+      aria-label={dialogLabel}
+      data-gallery-dialog
+    >
+      <div class={UI_CLASSES.galleryDialogFrame}>
+        <div class={UI_CLASSES.galleryDialogHead}>
+          <span class={UI_CLASSES.galleryDialogCaption} data-gallery-caption>
+            {first.alt}
+          </span>
+
+          <div class={UI_CLASSES.galleryDialogActions}>
+            {images.length > 1 && (
+              <>
+                <Button
+                  type="button"
+                  variant="icon-plain"
+                  size="icon"
+                  aria-label={prevLabel}
+                  data-gallery-prev
+                >
+                  <span aria-hidden="true">←</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="icon-plain"
+                  size="icon"
+                  aria-label={nextLabel}
+                  data-gallery-next
+                >
+                  <span aria-hidden="true">→</span>
+                </Button>
+              </>
+            )}
+            <Button
+              type="button"
+              variant="icon-plain"
+              size="sm"
+              mono
+              autofocus
+              data-gallery-close
+            >
+              {closeLabel} ×
+            </Button>
+          </div>
+        </div>
+
+        <div class={UI_CLASSES.galleryDialogStage}>
+          <img
+            class={UI_CLASSES.galleryDialogImage}
+            src={first.src.src}
+            alt={first.alt}
+            width={first.src.width}
+            height={first.src.height}
+            loading="lazy"
+            data-gallery-image
+          />
+        </div>
+      </div>
+    </dialog>
+  )}
+</div>
+
+<script>
+  import { initGalleries } from '../../lib/gallery-client';
+  initGalleries();
+</script>

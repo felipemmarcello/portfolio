@@ -7,17 +7,18 @@ import type { RouteKey, SiteDictionary } from '../i18n/types';
 interface Props {
   dict: SiteDictionary;
   route: RouteKey;
+  projectSlug?: string;
   isNotFound?: boolean;
 }
 
-const { dict, route, isNotFound = false } = Astro.props;
+const { dict, route, projectSlug, isNotFound = false } = Astro.props;
 const routeOrder: RouteKey[] = ['home', 'projects', 'hardware', 'experience', 'contact'];
 const homePath = getRoutePath(dict.locale, 'home');
 const altPath = isNotFound
   ? dict.locale === 'pt-br'
     ? '/en'
     : '/'
-  : getAlternatePath(dict.locale, route);
+  : getAlternatePath(dict.locale, route) + (projectSlug ? `/${projectSlug}` : '');
 ---
 
 <header class="site-header">

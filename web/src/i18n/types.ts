@@ -23,6 +23,7 @@ export interface ProjectItem {
   primary_language: string | null;
   languages: LanguageShare[];
   topics: string[];
+  technologies?: string[];
   stars: number;
   forks: number;
   updated_at: string;
@@ -116,8 +117,6 @@ export interface SiteDictionary {
     statusSyncing: string;
     statusLive?: string;
     statusFallback: string;
-    openRepo: string;
-    openDemo: string;
     updatedLabel: string;
     starsLabel: string;
     countAnnouncement: (shown: number, total: number, filter: string) => string;

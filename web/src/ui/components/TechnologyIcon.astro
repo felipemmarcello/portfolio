@@ -1,0 +1,34 @@
+---
+import { resolveTechnologyIcon } from '../../lib/technology-icons';
+
+interface Props {
+  technology: string;
+  size?: number;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { technology, size = 20, class: className, ...rest } = Astro.props;
+const spec = resolveTechnologyIcon(technology);
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  style={`color: var(${spec.token}, ${spec.color}); flex-shrink: 0;`}
+  {...rest}
+>
+  {spec.shapes.map((shape) => {
+    if (shape.tag === 'path') return <path {...shape.attrs} />;
+    if (shape.tag === 'rect') return <rect {...shape.attrs} />;
+    if (shape.tag === 'circle') return <circle {...shape.attrs} />;
+    if (shape.tag === 'ellipse') return <ellipse {...shape.attrs} />;
+    if (shape.tag === 'polygon') return <polygon {...shape.attrs} />;
+    if (shape.tag === 'polyline') return <polyline {...shape.attrs} />;
+    return <line {...shape.attrs} />;
+  })}
+</svg>

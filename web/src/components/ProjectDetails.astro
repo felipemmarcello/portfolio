@@ -1,0 +1,135 @@
+---
+import { Button, Container, Gallery, LanguageChart, Section, TechnologyList } from '@ui';
+import type { projectPaths } from '../data/project-details';
+import { projectPresentation, projectSlug } from '../data/project-summaries';
+import { getRoutePath } from '../i18n/routes';
+import type { SiteDictionary } from '../i18n/types';
+import DatasheetLayout from '../layouts/DatasheetLayout.astro';
+
+type Props = ReturnType<typeof projectPaths>[number]['props'] & { dict: SiteDictionary };
+const { project, detail, dict } = Astro.props;
+const card = projectPresentation(project, dict.locale);
+const slug = projectSlug(project.name);
+const pt = dict.locale === 'pt-br';
+const copy = pt ? detail.pt : detail.en;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/projects/*/*.{png,jpg,jpeg,webp,avif}', { eager: true },
+);
+const gallery = Object.entries(images)
+  .filter(([path]) => path.split('/').at(-2) === slug)
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([path, image]) => {
+    const caption = path.split('/').pop()!.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]/g, ' ');
+    return {
+      src: image.default,
+      alt: card.title + ' — ' + (caption || (pt ? 'Captura de tela' : 'Screenshot')),
+    };
+  });
+---
+
+<DatasheetLayout
+  dict={dict}
+  route="projects"
+  projectSlug={slug}
+  title={card.title + ' — Felipe Moraes'}
+  description={card.summary}
+>
+  <Container>
+    <header class="intro">
+      <Button href={getRoutePath(dict.locale, 'projects')} variant="ghost" size="sm">
+        <span aria-hidden="true">←</span> {dict.projects.title}
+      </Button>
+      <div class="heading">
+        <img src={card.image} alt="" width="144" height="144" />
+        <h1 class="ui-page-intro__title">{card.title}</h1>
+      </div>
+    </header>
+    <div class="overview">
+      <section class="copy">
+        <h2 class="ui-section-title">{pt ? 'Sobre o projeto' : 'About the project'}</h2>
+        <p>{copy.description}</p>
+      </section>
+      <section class="copy">
+        <h2 class="ui-section-title">{pt ? 'Ficha Técnica' : 'Technical overview'}</h2>
+        <section class="group">
+          <h3>{pt ? 'Linguagens' : 'Languages'}</h3>
+          <LanguageChart project={project.name} languages={project.languages} locale={dict.dateLocale} />
+        </section>
+        <section class="group">
+          <h3>{pt ? 'Tecnologias' : 'Technologies'}</h3>
+          <TechnologyList project={project.name} items={detail.technologies} locale={dict.dateLocale} />
+        </section>
+      </section>
+    </div>
+  </Container>
+  {gallery.length > 0 && (
+    <Section compact title={pt ? 'Galeria do projeto' : 'Project gallery'}>
+      <Gallery
+        images={gallery}
+        enlargeLabel={pt ? 'Ampliar imagem' : 'Enlarge image'}
+        closeLabel={dict.nav.closeMenu}
+        prevLabel={pt ? 'Imagem anterior' : 'Previous image'}
+        nextLabel={pt ? 'Próxima imagem' : 'Next image'}
+        dialogLabel={pt ? 'Galeria do projeto' : 'Project gallery'}
+      />
+    </Section>
+  )}
+</DatasheetLayout>
+
+<style>
+  .intro {
+    padding-block-start: var(--space-8);
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--space-4), 3vw, var(--space-8));
+    margin-block-start: var(--space-6);
+  }
+  .heading img {
+    width: clamp(5rem, 14vw, 9rem);
+    height: auto;
+    border-radius: var(--radius-media);
+  }
+  .heading h1 {
+    overflow-wrap: anywhere;
+  }
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-12);
+    align-items: start;
+    padding-block: var(--space-10) var(--space-12);
+  }
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    min-inline-size: 0;
+  }
+  .copy h2 {
+    font-size: var(--text-h3-lg);
+  }
+  .copy p {
+    color: var(--ink-secondary);
+  }
+  .group {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+    min-inline-size: 0;
+  }
+  .group h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+  }
+  @media (max-width: 54rem) {
+    .overview {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      padding-block-start: var(--space-8);
+    }
+  }
+  @media (max-width: 24rem) {
+    .heading { flex-direction: column; align-items: start; }
+  }
+</style>

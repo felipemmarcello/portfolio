@@ -11,15 +11,17 @@ interface Props {
   route: RouteKey;
   title?: string;
   description?: string;
+  projectSlug?: string;
   isNotFound?: boolean;
 }
 
-const { dict, route, title, description, isNotFound = false } = Astro.props;
+const { dict, route, title, description, projectSlug, isNotFound = false } = Astro.props;
 const pageMeta = dict.meta[route];
 const resolvedTitle = title ?? pageMeta.title;
 const resolvedDescription = description ?? pageMeta.description;
-const ptPath = getRoutePath('pt-br', route);
-const enPath = getRoutePath('en', route);
+const suffix = projectSlug ? `/${projectSlug}` : '';
+const ptPath = getRoutePath('pt-br', route) + suffix;
+const enPath = getRoutePath('en', route) + suffix;
 ---
 
 <!doctype html>
@@ -47,7 +49,7 @@ const enPath = getRoutePath('en', route);
   </head>
   <body>
     <a href="#main-content" class="skip-link">{dict.nav.skipToContent}</a>
-    <Header dict={dict} route={route} isNotFound={isNotFound} />
+    <Header projectSlug={projectSlug} dict={dict} route={route} isNotFound={isNotFound} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

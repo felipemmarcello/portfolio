@@ -1,0 +1,103 @@
+---
+import type { LanguageShare } from '../../i18n/types';
+import { UI_CLASSES } from '../contracts';
+import { languageSlices } from '../language-chart';
+import LanguageIcon from './LanguageIcon.astro';
+
+interface Props {
+  project: string;
+  languages: LanguageShare[];
+  locale: string;
+}
+
+const { project, languages, locale } = Astro.props;
+const slices = languageSlices(languages, locale);
+const primary = slices[0];
+---
+
+<div
+  class={UI_CLASSES.langChart}
+  data-chart-project={project}
+  data-locale={locale}
+  data-has-active="false"
+>
+  <div class={UI_CLASSES.langChartBody}>
+    <div class={UI_CLASSES.langChartStage}>
+      <svg
+        class={UI_CLASSES.langChartRing}
+        viewBox="0 0 120 120"
+        width="176"
+        height="176"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle class={UI_CLASSES.langChartTrack} cx="60" cy="60" r="46" />
+        <g data-chart-slices>
+          {slices.map((slice) => (
+            <circle
+              class={UI_CLASSES.langChartSlice}
+              cx="60"
+              cy="60"
+              r="46"
+              pathLength="100"
+              transform="rotate(-90 60 60)"
+              data-chart-slice
+              data-language={slice.name}
+              data-lang-key={slice.iconKey}
+              data-active="false"
+              stroke-dasharray={slice.dash}
+              stroke-dashoffset={slice.offset}
+            />
+          ))}
+        </g>
+      </svg>
+
+      {primary && (
+        <div
+          class={UI_CLASSES.langChartCenter}
+          data-chart-center
+          data-lang-key={primary.iconKey}
+          aria-hidden="true"
+        >
+          <span class={UI_CLASSES.langChartCenterIcon} data-chart-center-icon>
+            <LanguageIcon language={primary.iconKey} size={22} />
+          </span>
+          <span class={UI_CLASSES.langChartCenterValue} data-chart-center-value>
+            {primary.label}
+          </span>
+          <span class={UI_CLASSES.langChartCenterLabel} data-chart-center-label>
+            {primary.name}
+          </span>
+        </div>
+      )}
+    </div>
+
+    <ul class={UI_CLASSES.langChartLegend} data-chart-legend role="list">
+      {slices.map((slice) => (
+        <li>
+          <button
+            type="button"
+            class={UI_CLASSES.langChartItem}
+            aria-pressed="false"
+            data-chart-item
+            data-language={slice.name}
+            data-lang-key={slice.iconKey}
+            data-percentage={slice.label}
+            data-active="false"
+          >
+            <span class={UI_CLASSES.langChartItemHead}>
+              <LanguageIcon language={slice.iconKey} size={20} />
+              <span class={UI_CLASSES.langChartItemName}>{slice.name}</span>
+              <span class={UI_CLASSES.langChartItemPct}>{slice.label}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import { initLanguageCharts } from '../../lib/language-chart-client';
+  initLanguageCharts();
+</script>

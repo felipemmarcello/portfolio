@@ -63,8 +63,6 @@ export const pt: SiteDictionary = {
     filterAll: 'Todas',
     statusSyncing: 'Atualizando projetos…',
     statusFallback: 'Cópia local',
-    openRepo: 'Código no GitHub',
-    openDemo: 'Acessar site',
     updatedLabel: 'Atualizado',
     starsLabel: 'estrelas',
     countAnnouncement: (shown, total, filter) =>

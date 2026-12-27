@@ -55,24 +55,87 @@ pub fn sanitize_whatsapp_digits(raw: &str) -> Option<String> {
 /// Maps a GitHub language name to a normalized icon key and an editorial-safe hex color.
 pub fn language_meta(language: &str) -> (&'static str, &'static str) {
     match language.trim().to_ascii_lowercase().as_str() {
-        "javascript" => ("javascript", "#9A7B16"),
-        "typescript" => ("typescript", "#24578A"),
-        "html" => ("html", "#B8431B"),
-        "css" => ("css", "#34548A"),
-        "scss" | "sass" => ("css", "#8E3B63"),
-        "java" => ("java", "#9E3B24"),
-        "python" => ("python", "#2E5B88"),
-        "rust" => ("rust", "#8F3D1E"),
-        "astro" => ("astro", "#A63D1F"),
-        "sql" | "plpgsql" | "tsql" => ("sql", "#2B6B63"),
-        "shell" | "bash" | "powershell" => ("shell", "#2E5F3E"),
+        "javascript" => ("javascript", "#BD8A00"),
+        "typescript" => ("typescript", "#3178C6"),
+        "html" => ("html", "#E34F26"),
+        "css" => ("css", "#663399"),
+        "scss" | "sass" => ("css", "#663399"),
+        "java" => ("java", "#B73E26"),
+        "python" => ("python", "#3776AB"),
+        "rust" => ("rust", "#3D3532"),
+        "astro" => ("astro", "#E85000"),
+        "sql" | "plpgsql" | "tsql" => ("sql", "#0F766E"),
+        "powershell" => ("powershell", "#0F3A68"),
+        "shell" | "bash" => ("shell", "#2E7D32"),
         "c" => ("c", "#4B5563"),
-        "c++" => ("cpp", "#28507A"),
-        "c#" => ("csharp", "#4A3B8C"),
-        "dockerfile" => ("docker", "#1F628E"),
-        "go" => ("go", "#1F6F82"),
-        _ => ("code", "#4F4D46"),
+        "c++" => ("cpp", "#00599C"),
+        "c#" => ("csharp", "#512BD4"),
+        "dockerfile" => ("docker", "#1D78C4"),
+        "go" => ("go", "#0086A8"),
+        _ => ("code", "#50596B"),
     }
+}
+
+/// Maps a GitHub repository topic slug to a canonical technology display name.
+/// Programming languages (which belong in the Languages chart) and generic tags return `None`.
+pub fn technology_from_topic(topic: &str) -> Option<&'static str> {
+    match topic.trim().to_ascii_lowercase().as_str() {
+        "react" | "reactjs" | "react-js" => Some("React"),
+        "vite" | "vitejs" => Some("Vite"),
+        "cloudflare" | "cloudflare-workers" | "cloudflare-pages" | "workers" | "wrangler" => {
+            Some("Cloudflare")
+        }
+        "mui" | "material-ui" | "materialui" => Some("Material UI"),
+        "firebase" | "firestore" => Some("Firebase"),
+        "github" | "github-actions" | "github-pages" => Some("GitHub"),
+        "nextjs" | "next-js" | "next" => Some("Next.js"),
+        "nodejs" | "node-js" | "node" => Some("Node.js"),
+        "tailwind" | "tailwindcss" | "tailwind-css" => Some("Tailwind CSS"),
+        "docker" | "docker-compose" => Some("Docker"),
+        "postgresql" | "postgres" => Some("PostgreSQL"),
+        "mysql" => Some("MySQL"),
+        "mongodb" | "mongo" => Some("MongoDB"),
+        "sqlite" => Some("SQLite"),
+        "supabase" => Some("Supabase"),
+        "prisma" => Some("Prisma"),
+        "express" | "expressjs" => Some("Express"),
+        "spring" | "spring-boot" | "springboot" => Some("Spring Boot"),
+        "axum" => Some("Axum"),
+        "vercel" => Some("Vercel"),
+        "linux" => Some("Linux"),
+        "azure" | "microsoft-azure" => Some("Azure"),
+        "powerbi" | "power-bi" => Some("Power BI"),
+        _ => None,
+    }
+}
+
+/// Resolves the alphabetically sorted list of technologies for a repository from its GitHub
+/// `topics`, falling back to `curated_fallback` when no non-GitHub technology topic is present.
+/// Always includes `"GitHub"`.
+pub fn extract_technologies_from_topics(
+    topics: &[String],
+    curated_fallback: &[&str],
+) -> Vec<String> {
+    let mut detected: BTreeSet<&'static str> = BTreeSet::new();
+    for topic in topics {
+        if let Some(tech) = technology_from_topic(topic) {
+            detected.insert(tech);
+        }
+    }
+
+    let has_specific_topic = detected.iter().any(|&t| t != "GitHub");
+    if !has_specific_topic && !curated_fallback.is_empty() {
+        let mut fallback: BTreeSet<&str> = curated_fallback.iter().copied().collect();
+        fallback.insert("GitHub");
+        let mut list: Vec<String> = fallback.into_iter().map(str::to_string).collect();
+        list.sort_by_key(|name| name.to_ascii_lowercase());
+        return list;
+    }
+
+    detected.insert("GitHub");
+    let mut list: Vec<String> = detected.into_iter().map(str::to_string).collect();
+    list.sort_by_key(|name| name.to_ascii_lowercase());
+    list
 }
 
 pub fn compute_language_shares(bytes_map: &BTreeMap<String, u64>) -> Vec<LanguageShare> {
@@ -224,6 +287,8 @@ pub fn merge_and_sort_projects(
 
         let sort_rank = curated.map(|m| m.sort_rank).unwrap_or(50);
         let is_featured = curated.map(|m| m.is_featured).unwrap_or(false);
+        let curated_techs = curated.map(|m| m.technologies).unwrap_or(&[]);
+        let technologies = extract_technologies_from_topics(&repo.topics, curated_techs);
 
         items.push((
             sort_rank,
@@ -235,6 +300,7 @@ pub fn merge_and_sort_projects(
                 primary_language,
                 languages,
                 topics: repo.topics.clone(),
+                technologies,
                 stars: repo.stargazers_count,
                 forks: repo.forks_count,
                 updated_at,
@@ -398,5 +464,34 @@ mod tests {
         assert_eq!(fb.projects[0].name, "portfolio");
         assert_eq!(fb.projects[3].name, "projetoUPx");
         assert_eq!(fb.available_languages.len(), 6);
+        assert_eq!(
+            fb.projects[2].technologies,
+            vec!["Cloudflare", "GitHub", "React", "Vite"]
+        );
+    }
+
+    #[test]
+    fn extract_technologies_maps_topics_sorts_and_falls_back() {
+        let topics = vec![
+            "vite".to_string(),
+            "rust".to_string(),
+            "cloudflare-workers".to_string(),
+            "react".to_string(),
+            "wasm".to_string(),
+        ];
+        assert_eq!(
+            extract_technologies_from_topics(&topics, &["GitHub"]),
+            vec!["Cloudflare", "GitHub", "React", "Vite"]
+        );
+
+        // Falls back to curated list when topics have no recognized technology
+        let only_lang_topics = vec!["typescript".to_string(), "portfolio".to_string()];
+        assert_eq!(
+            extract_technologies_from_topics(&only_lang_topics, &["React", "Firebase"]),
+            vec!["Firebase", "GitHub", "React"]
+        );
+
+        // Uncurated repo with no topics still includes GitHub
+        assert_eq!(extract_technologies_from_topics(&[], &[]), vec!["GitHub"]);
     }
 }

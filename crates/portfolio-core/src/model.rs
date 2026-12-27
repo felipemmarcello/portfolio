@@ -24,6 +24,8 @@ pub struct ProjectItem {
     pub primary_language: Option<String>,
     pub languages: Vec<LanguageShare>,
     pub topics: Vec<String>,
+    #[serde(default)]
+    pub technologies: Vec<String>,
     pub stars: u32,
     pub forks: u32,
     pub updated_at: String,

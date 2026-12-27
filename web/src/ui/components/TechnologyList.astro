@@ -1,0 +1,46 @@
+---
+import { resolveTechnologyIcon } from '../../lib/technology-icons';
+import { UI_CLASSES } from '../contracts';
+import TechnologyIcon from './TechnologyIcon.astro';
+
+export type TechnologyEntry = string | { name: string; iconKey?: string };
+
+interface Props {
+  items: TechnologyEntry[];
+  project?: string;
+  locale?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { items, project, locale = 'pt-BR', class: className, ...rest } = Astro.props;
+const sorted = items
+  .map((entry) => {
+    const name = typeof entry === 'string' ? entry : entry.name;
+    const spec = resolveTechnologyIcon(typeof entry === 'string' ? entry : (entry.iconKey ?? entry.name));
+    return { name, spec };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, locale, { sensitivity: 'base' }));
+---
+
+<ul
+  class:list={[UI_CLASSES.techList, className]}
+  role="list"
+  data-tech-project={project}
+  data-locale={locale}
+  {...rest}
+>
+  {sorted.map(({ name, spec }) => (
+    <li class={UI_CLASSES.techItem} data-tech-key={spec.key}>
+      <span class={UI_CLASSES.techIconWrap} aria-hidden="true">
+        <TechnologyIcon technology={spec.key} size={20} />
+      </span>
+      <span class={UI_CLASSES.techName}>{name}</span>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { initTechnologyLists } from '../../lib/technology-list-client';
+  initTechnologyLists();
+</script>

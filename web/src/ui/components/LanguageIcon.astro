@@ -19,13 +19,14 @@ const spec = resolveLanguageIcon(language);
   aria-hidden="true"
   focusable="false"
   class={className}
-  style={`color: ${spec.color}; flex-shrink: 0;`}
+  style={`color: var(${spec.token}, ${spec.color}); flex-shrink: 0;`}
   {...rest}
 >
   {spec.shapes.map((shape) => {
     if (shape.tag === 'path') return <path {...shape.attrs} />;
     if (shape.tag === 'rect') return <rect {...shape.attrs} />;
     if (shape.tag === 'circle') return <circle {...shape.attrs} />;
+    if (shape.tag === 'ellipse') return <ellipse {...shape.attrs} />;
     if (shape.tag === 'polygon') return <polygon {...shape.attrs} />;
     if (shape.tag === 'polyline') return <polyline {...shape.attrs} />;
     return <line {...shape.attrs} />;

@@ -67,15 +67,14 @@ const degree = dict.experience.education[0];
         return (
           <Card
             as="a"
-            href={project.html_url}
-            external
+            href={card.href}
             interactive
             padding="spacious"
             class="repo"
           >
             <img src={card.image} alt="" width="54" height="54" />
             <h3>{card.title}</h3>
-            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="arrow" aria-hidden="true">→</span>
             <p>{card.summary}</p>
           </Card>
         );

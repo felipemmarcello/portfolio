@@ -59,14 +59,12 @@ export const en: SiteDictionary = {
   },
   projects: {
     title: 'Projects & Languages',
-    lead: 'Browse my public GitHub repositories or filter projects by language.',
+    lead: 'Filter projects by language or open a project to explore how it was built.',
     filterLabel: 'Filter projects by language',
     filterAll: 'All',
     statusSyncing: 'Syncing GitHub via Rust Worker…',
     statusLive: 'GitHub live · Rust Edge API',
     statusFallback: 'Verified local snapshot',
-    openRepo: 'View on GitHub',
-    openDemo: 'Live site',
     updatedLabel: 'Updated',
     starsLabel: 'stars',
     countAnnouncement: (shown, total, filter) =>

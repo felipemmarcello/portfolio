@@ -1,0 +1,9 @@
+---
+import ProjectDetails from '../../components/ProjectDetails.astro';
+import { projectPaths } from '../../data/project-details';
+import { pt } from '../../i18n/pt';
+
+export const getStaticPaths = projectPaths;
+---
+
+<ProjectDetails dict={pt} {...Astro.props} />

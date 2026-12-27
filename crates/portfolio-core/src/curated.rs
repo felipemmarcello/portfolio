@@ -11,6 +11,7 @@ pub struct CuratedProjectMeta {
     pub en: &'static str,
     pub is_featured: bool,
     pub sort_rank: u8,
+    pub technologies: &'static [&'static str],
 }
 
 /// Curated ultra-concise bilingual descriptions for known public repositories.
@@ -22,24 +23,28 @@ pub fn curated_meta(repo_name: &str) -> Option<CuratedProjectMeta> {
             en: "Bilingual portfolio featuring my professional background and projects synced with GitHub. Built with Astro, TypeScript and Rust.",
             is_featured: true,
             sort_rank: 0,
+            technologies: &["Cloudflare", "GitHub"],
         }),
         "educamais" => Some(CuratedProjectMeta {
             pt: "Plataforma de ensino com conteúdos alinhados à BNCC para alunos do Ensino Fundamental II. Criada com React e Firebase.",
             en: "Learning platform for middle school students with content aligned with Brazil’s national curriculum. Built with React and Firebase.",
             is_featured: true,
             sort_rank: 1,
+            technologies: &["Firebase", "GitHub", "Material UI", "React", "Vite"],
         }),
         "sallstudio_arquitetura" => Some(CuratedProjectMeta {
             pt: "Site do Sall Studio que apresenta os projetos de arquitetura do escritório e inclui um painel para gerenciar o portfólio. Criado com React, TypeScript e Rust.",
             en: "Website showcasing Sall Studio’s architecture projects, with an admin panel to manage the portfolio. Built with React, TypeScript and Rust.",
             is_featured: true,
             sort_rank: 2,
+            technologies: &["Cloudflare", "GitHub", "React", "Vite"],
         }),
         "projetoupx" => Some(CuratedProjectMeta {
             pt: "Aplicação para controlar a irrigação manualmente ou escolher entre configurações padrão e personalizadas. Criada com React e JavaScript.",
             en: "App for controlling irrigation manually or choosing between default and custom settings. Built with React and JavaScript.",
             is_featured: false,
             sort_rank: 3,
+            technologies: &["GitHub", "React"],
         }),
         _ => None,
     }
@@ -74,6 +79,7 @@ pub fn portfolio_fallback_item() -> ProjectItem {
             "cloudflare-workers".to_string(),
             "wasm".to_string(),
         ],
+        technologies: meta.technologies.iter().map(|s| (*s).to_string()).collect(),
         stars: 0,
         forks: 0,
         updated_at: "2026-12-26T00:00:00Z".to_string(),
@@ -116,6 +122,7 @@ pub fn fallback_response(fetched_at: &str) -> ProjectsApiResponse {
             primary_language: Some(primary.to_string()),
             languages: compute_language_shares(&langs),
             topics: Vec::new(),
+            technologies: meta.technologies.iter().map(|s| (*s).to_string()).collect(),
             stars,
             forks: 0,
             updated_at: updated_at.to_string(),
